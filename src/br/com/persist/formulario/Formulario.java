@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -94,20 +95,31 @@ public class Formulario extends JFrame implements PluginBasico {
 		configurar();
 	}
 
-	public void limparCollection() {
+	public void clearSeNotNull() {
 		if (collection != null) {
 			collection.clear();
 		}
 	}
 
-	public void setCollection(Collection<String> collection) {
-		this.collection = collection;
+	public void initComArrayList() {
+		collection = new ArrayList<>();
+	}
+
+	public void initComTreeSet() {
+		collection = new TreeSet<>();
+	}
+
+	public void initComNull() {
+		collection = null;
+	}
+
+	public void addAllCollection(Collection<String> collection) {
+		if (this.collection != null && collection != null) {
+			this.collection.addAll(collection);
+		}
 	}
 
 	public Collection<String> getCollection() {
-		if (collection == null) {
-			collection = new ArrayList<>();
-		}
 		return collection;
 	}
 

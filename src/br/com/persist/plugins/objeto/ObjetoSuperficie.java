@@ -99,7 +99,6 @@ import br.com.persist.plugins.persistencia.Persistencia;
 import br.com.persist.plugins.persistencia.PersistenciaModelo;
 
 public abstract class ObjetoSuperficie extends Desktop implements ObjetoListener, RelacaoListener {
-	public static final String LABEL_OBJETOS_COM_TABELA_TREESET = "label.objetos_com_tabela_treeset";
 	public static final String LABEL_OBJETOS_COM_TABELA = "label.objetos_com_tabela";
 	public static final String LABEL_PROCESSAR_OBJETOS = "label.processar_objetos";
 	private transient ExportacaoImportacao exportacaoImportacao;
@@ -1167,8 +1166,6 @@ class SuperficiePopup2 extends Popup {
 	private Action limparFormulariosFiltroAcao = ObjetoSuperficie.acaoMenu("label.limpar_formularios_filtro",
 			Icones.NOVO);
 	private Action atualizarFormulariosAcao = ObjetoSuperficie.acaoMenu("label.atualizar_forms", Icones.ATUALIZAR);
-	private Action objetosComTabelaTreeSetAcao = ObjetoSuperficie
-			.acaoMenu(ObjetoSuperficie.LABEL_OBJETOS_COM_TABELA_TREESET);
 	private Action objetosComTabelaAcao = ObjetoSuperficie.acaoMenu(ObjetoSuperficie.LABEL_OBJETOS_COM_TABELA);
 	private Action processarObjetosAcao = ObjetoSuperficie.acaoMenu(ObjetoSuperficie.LABEL_PROCESSAR_OBJETOS);
 	private Action limparFormulariosAcao = ObjetoSuperficie.acaoMenu("label.limpar_formularios", Icones.NOVO);
@@ -1177,6 +1174,7 @@ class SuperficiePopup2 extends Popup {
 	private Action moverPosicaoAcao = ObjetoSuperficie.acaoMenu("label.mover_posicoes_objetos_att");
 	private Action formulariosInvisiveisAcao = ObjetoSuperficie.acaoMenu("label.forms_invisiveis");
 	private Action criarObjetoAcao = ObjetoSuperficie.acaoMenu("label.criar_objeto", Icones.CRIAR);
+	private MenuCollectionForm menuCollectionForm = new MenuCollectionForm();
 	private Action propriedadesAcao = actionMenu("label.propriedades");
 	private Action colarAcao = actionMenu("label.colar", Icones.COLAR);
 	private MenuIgnorados menuIgnorados = new MenuIgnorados();
@@ -1189,9 +1187,7 @@ class SuperficiePopup2 extends Popup {
 		this.superficie = superficie;
 		addMenuItem(processarObjetosAcao);
 		addMenuItem(objetosComTabelaAcao);
-		String hintTreeSet = "Usado pelo item acima: "
-				+ ObjetoMensagens.getString(ObjetoSuperficie.LABEL_OBJETOS_COM_TABELA);
-		addMenuItem(objetosComTabelaTreeSetAcao, hintTreeSet);
+		add(menuCollectionForm);
 		addMenuItem(true, moverPosicaoAcao);
 		addMenuItem(true, criarObjetoAcao);
 		addMenuItem(true, colarAcao);
@@ -1219,7 +1215,6 @@ class SuperficiePopup2 extends Popup {
 		atualizarFormulariosAndOuvir.setActionListener(e -> atualizarFormsAndOuvir());
 		formulariosInvisiveisAcao.setActionListener(e -> formulariosInvisiveis());
 		limparFormulariosFiltroAcao.setActionListener(e -> superficie.limpar3());
-		objetosComTabelaTreeSetAcao.setActionListener(e -> visualizarTreeSet());
 		limparFormulariosAcao.setActionListener(e -> superficie.limpar2());
 		objetosComTabelaAcao.setActionListener(e -> objetosComTabela());
 		processarObjetosAcao.setActionListener(e -> processarObjetos());
@@ -1274,6 +1269,53 @@ class SuperficiePopup2 extends Popup {
 			formulariosComExcecaoAcaoMsg.icone(null);
 			formulariosComExcecaoAcaoOuv.icone(null);
 		}
+	}
+
+	private class MenuCollectionForm extends Menu {
+		private Action initComArrayListAcao = ObjetoSuperficie.acaoMenu("label.init_com_arraylist");
+		private Action visualizarDadosAcao = ObjetoSuperficie.acaoMenu("label.visualizar_dados");
+		private Action clearSeNotNullAcao = ObjetoSuperficie.acaoMenu("label.clear_se_not_null");
+		private Action initComTreeSetAcao = ObjetoSuperficie.acaoMenu("label.init_com_treeset");
+		private Action initComNullAcao = ObjetoSuperficie.acaoMenu("label.init_com_null");
+		private static final long serialVersionUID = 1L;
+
+		private MenuCollectionForm() {
+			super("label.collection_formulario");
+			addMenuItem(visualizarDadosAcao);
+			addMenuItem(clearSeNotNullAcao);
+			addMenuItem(initComNullAcao);
+			addMenuItem(initComArrayListAcao);
+			addMenuItem(initComTreeSetAcao);
+			initComArrayListAcao.setActionListener(e -> superficie.getFormulario().initComArrayList());
+			clearSeNotNullAcao.setActionListener(e -> superficie.getFormulario().clearSeNotNull());
+			initComTreeSetAcao.setActionListener(e -> superficie.getFormulario().initComTreeSet());
+			initComNullAcao.setActionListener(e -> superficie.getFormulario().initComNull());
+			visualizarDadosAcao.setActionListener(e -> visualizarDados());
+		}
+
+		private void visualizarDados() {
+			Collection<String> collection = superficie.getFormulario().getCollection();
+			visualizarDadosCollection(collection);
+		}
+	}
+
+	private void visualizarDadosCollection(Collection<String> collection) {
+		if (collection == null) {
+			Util.mensagem(superficie, "Collection null");
+			return;
+		}
+		StringBuilder builder = new StringBuilder();
+		for (String item : collection) {
+			if (builder.length() > 0) {
+				builder.append(Constantes.QL);
+			}
+			builder.append(item);
+		}
+		if (!collection.isEmpty()) {
+			builder.append(Constantes.QL);
+		}
+		builder.append("TOTAL - " + collection.size());
+		Util.mensagem(superficie, builder.toString());
 	}
 
 	private class MenuIgnorados extends Menu {
@@ -1404,41 +1446,11 @@ class SuperficiePopup2 extends Popup {
 			collection.add(item);
 		}
 
-		if (Util.confirmar(superficie.getFormulario(), ObjetoMensagens.getString("msg.salvar_tree_set_formulario"),
+		if (Util.confirmar(superficie.getFormulario(), ObjetoMensagens.getString("msg.salvar_collection_formulario"),
 				false)) {
-			if (Util.confirmar(superficie.getFormulario(),
-					ObjetoMensagens.getString("msg.salvar_tree_set_formulario_limpar"), false)) {
-				superficie.getFormulario().limparCollection();
-			}
-			superficie.getFormulario().setCollection(collection);
+			superficie.getFormulario().addAllCollection(collection);
 		}
-
-		StringBuilder sb = new StringBuilder();
-		for (String item : collection) {
-			if (sb.length() > 0) {
-				sb.append(Constantes.QL);
-			}
-			sb.append(item);
-		}
-		sb.append(Constantes.QL);
-		sb.append("TOTAL - " + collection.size());
-		Util.mensagem(superficie, sb.toString());
-	}
-
-	private void visualizarTreeSet() {
-		StringBuilder sb = new StringBuilder();
-		Collection<String> collection = superficie.getFormulario().getCollection();
-		for (String item : collection) {
-			if (sb.length() > 0) {
-				sb.append(Constantes.QL);
-			}
-			sb.append(item);
-		}
-		if (!collection.isEmpty()) {
-			sb.append(Constantes.QL);
-		}
-		sb.append("TOTAL - " + collection.size());
-		Util.mensagem(superficie, sb.toString());
+		visualizarDadosCollection(collection);
 	}
 
 	private void processarObjetos() {
