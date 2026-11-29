@@ -393,6 +393,18 @@ public class PersistenciaModelo implements TableModel {
 		return -1;
 	}
 
+	public void excluir(int rowIndex, String prefixoNomeTabela, boolean comWhere, Conexao conexao) {
+		List<Object> registro = registros.get(rowIndex);
+		if (contemChaves()) {
+			try {
+				String delete = gerarDelete(registro, prefixoNomeTabela, comWhere, conexao);
+				Persistencia.executar(ConexaoProvedor.getConnection(conexao), delete);
+			} catch (Exception ex) {
+				Util.stackTraceAndMessage("DELETE", ex, componente);
+			}
+		}
+	}
+
 	public List<IndiceValor> getValoresChaves(int rowIndex) {
 		List<Object> registro = registros.get(rowIndex);
 		List<IndiceValor> resp = new ArrayList<>();

@@ -133,6 +133,7 @@ import br.com.persist.plugins.objeto.alter.AlternativoDialogo;
 import br.com.persist.plugins.objeto.alter.AlternativoListener;
 import br.com.persist.plugins.objeto.complem.ComplementoDialogo;
 import br.com.persist.plugins.objeto.complem.ComplementoListener;
+import br.com.persist.plugins.objeto.internal.InternalContainer.Toolbar.ExcluirRegistrosAcao;
 import br.com.persist.plugins.objeto.internal.InternalListener.Alinhamento;
 import br.com.persist.plugins.objeto.internal.InternalListener.ConfiguraAlturaSemRegistros;
 import br.com.persist.plugins.objeto.internal.InternalListener.Dimensao;
@@ -914,6 +915,12 @@ public class InternalContainer extends Panel
 		}
 	}
 
+	public void excluirItensAposPesquisa() {
+		Button button = toolbar.buttonExcluir;
+		ExcluirRegistrosAcao action = (ExcluirRegistrosAcao) button.getAction();
+		action.excluirItensAposPesquisa();
+	}
+
 	class Toolbar extends BarraButton {
 		private final Button buttonExcluir = new Button(new ExcluirRegistrosAcao());
 		private final ButtonSincronizar buttonSincronizar = new ButtonSincronizar();
@@ -1138,7 +1145,7 @@ public class InternalContainer extends Panel
 			}
 		}
 
-		private class ExcluirRegistrosAcao extends Acao {
+		class ExcluirRegistrosAcao extends Acao {
 			private static final long serialVersionUID = 1L;
 
 			private ExcluirRegistrosAcao() {
@@ -1192,6 +1199,18 @@ public class InternalContainer extends Panel
 				modelo.iniArray();
 				modelo.fireTableDataChanged();
 				tabelaListener.tabelaMouseClick(tabelaPersistencia, -1);
+			}
+
+			private void excluirItensAposPesquisa() {
+				Conexao conexao = getConexao();
+				if (conexao == null) {
+					Util.mensagemConexaoNula(InternalContainer.this);
+					return;
+				}
+				OrdenacaoModelo modelo = tabelaPersistencia.getModelo();
+				for (int linha = 0; linha < modelo.getRowCount(); linha++) {
+					modelo.excluirRegistro(linha, objeto.getPrefixoNomeTabela(), true, conexao);
+				}
 			}
 		}
 

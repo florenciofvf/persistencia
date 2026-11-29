@@ -129,6 +129,10 @@ public class OrdenacaoModelo extends AbstratoTableModel {
 		return model.excluir(linhas[rowIndex].indice, prefixoNomeTabela, comWhere, conexao, confirmarCadaItem);
 	}
 
+	public void excluirRegistro(int rowIndex, String prefixoNomeTabela, boolean comWhere, Conexao conexao) {
+		model.excluir(linhas[rowIndex].indice, prefixoNomeTabela, comWhere, conexao);
+	}
+
 	public List<Object> getRegistro(int rowIndex) {
 		return model.getRegistro(linhas[rowIndex].indice);
 	}
