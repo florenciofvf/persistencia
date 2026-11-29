@@ -881,6 +881,18 @@ public abstract class ObjetoSuperficie extends Desktop implements ObjetoListener
 			objeto.setTemp(objetoInterno);
 		}
 	}
+
+	public void excluirItensAposPesquisa() {
+		for (Relacao item : relacoes) {
+			Objeto objeto = item.getObjetoParaExclusaoRegistros();
+			if (objeto != null) {
+				InternalFormulario interno = ObjetoSuperficieUtil.getInternalFormulario(ObjetoSuperficie.this, objeto);
+				if (interno != null) {
+					interno.excluirItensAposPesquisa();
+				}
+			}
+		}
+	}
 }
 
 abstract class ThreadComparacao extends Thread {

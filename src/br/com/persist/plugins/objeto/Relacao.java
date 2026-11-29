@@ -321,6 +321,13 @@ public class Relacao implements Runnable {
 		util.finalizarTag("relacao");
 	}
 
+	public Objeto getObjetoParaExclusaoRegistros() {
+		if (!selecionado) {
+			return null;
+		}
+		return objetoTemp;
+	}
+
 	public void desenhar(Graphics2D g2, Stroke stroke) {
 		if (ignorado || !origem.visivel || !destino.visivel) {
 			return;

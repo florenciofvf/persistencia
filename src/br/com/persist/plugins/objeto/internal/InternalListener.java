@@ -87,6 +87,8 @@ public interface InternalListener {
 
 	public interface RelacaoObjeto {
 		public List<Relacao> listar(Objeto objeto);
+
+		public void excluirItensAposPesquisa();
 	}
 
 	public interface Titulo {

@@ -74,9 +74,9 @@ public class InternalFormulario extends AbstratoInternalFrame {
 	public InternalFormulario(Formulario formulario, Conexao padrao, Objeto objeto, boolean buscaAuto) {
 		super(formulario, objeto.getId());
 		container = new InternalContainer(this, padrao, objeto, buscaAuto);
-		container.setRelacaoObjetoListener(InternalFormulario.this::listarRelacoes);
 		container.setTituloListener(InternalFormulario.this::setTitle);
 		container.setLarguraListener(InternalFormulario.this::mesma);
+		container.setRelacaoObjetoListener(relacaoObjetoListener);
 		container.setVisibilidadeListener(visibilidadeListener);
 		container.setAlinhamentoListener(alinhamentoListener);
 		container.setConfiguraAlturaListener(alturaListener);
@@ -562,13 +562,24 @@ public class InternalFormulario extends AbstratoInternalFrame {
 		}
 	}
 
-	public List<Relacao> listarRelacoes(Objeto objeto) {
-		checarDesktop();
-		if (desktop instanceof ObjetoSuperficie) {
-			return ObjetoSuperficieUtil.getRelacoes((ObjetoSuperficie) desktop, objeto);
+	private transient InternalListener.RelacaoObjeto relacaoObjetoListener = new InternalListener.RelacaoObjeto() {
+		@Override
+		public List<Relacao> listar(Objeto objeto) {
+			checarDesktop();
+			if (desktop instanceof ObjetoSuperficie) {
+				return ObjetoSuperficieUtil.getRelacoes((ObjetoSuperficie) desktop, objeto);
+			}
+			return new ArrayList<>();
 		}
-		return new ArrayList<>();
-	}
+
+		@Override
+		public void excluirItensAposPesquisa() {
+			checarDesktop();
+			if (desktop instanceof ObjetoSuperficie) {
+				((ObjetoSuperficie) desktop).excluirItensAposPesquisa();
+			}
+		}
+	};
 
 	public void setNivelTransparencia(float nivel) {
 		if (nivel >= 0.0f && nivel <= 1.0f) {
@@ -622,6 +633,10 @@ public class InternalFormulario extends AbstratoInternalFrame {
 
 	public void pesquisarLink(Referencia referencia, String argumentos) {
 		container.pesquisarLink(referencia, argumentos);
+	}
+
+	public void excluirItensAposPesquisa() {
+		container.excluirItensAposPesquisa();
 	}
 
 	public void pesquisarApos() {

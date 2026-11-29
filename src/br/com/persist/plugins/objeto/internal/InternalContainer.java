@@ -1505,6 +1505,7 @@ public class InternalContainer extends Panel
 			}
 
 			private class MenuPesquisa extends MenuPadrao2 {
+				private Action excluirItensAposPesquisaAcao = acaoMenu("label.excluir_itens_apos_pesquisa");
 				private Action ordenarArrastoAcao = actionMenu("label.ordenar_arrasto", Icones.ASC_TEXTO);
 				private Action ordenarManualAcao = actionMenu("label.ordenar_manual", Icones.ASC_TEXTO);
 				private Action excluirReferenciaAcao = actionMenu("label.excluir_referencia");
@@ -1527,6 +1528,7 @@ public class InternalContainer extends Panel
 
 				private MenuPesquisa(Pesquisa pesquisa) {
 					super(pesquisa.getNomeParaMenuItem(), false, iconePesquisa(pesquisa));
+					addMenuItem(excluirItensAposPesquisaAcao);
 					addMenuItem(limparItensAcao);
 					addItem(chkPesqEmMemoria);
 					addItem(chkSomenteTotal);
@@ -1543,6 +1545,7 @@ public class InternalContainer extends Panel
 					addSeparator();
 					add(menuUtil);
 					this.pesquisa = pesquisa;
+					excluirItensAposPesquisaAcao.setActionListener(e -> excluirItensAposPesquisa());
 					excluirReferenciaAcao.setActionListener(e -> excluirReferencia());
 					renomearPesquisaAcao.setActionListener(e -> renomearPesquisa());
 					limparItensAcao.setActionListener(e -> grupo.clearSelection());
@@ -1568,6 +1571,12 @@ public class InternalContainer extends Panel
 					});
 					grupo.add(chkPesqEmMemoria);
 					grupo.add(chkSomenteTotal);
+				}
+
+				private void excluirItensAposPesquisa() {
+					if (relacaoObjetoListener != null && Util.confirmaExclusao(InternalContainer.this, false)) {
+						relacaoObjetoListener.excluirItensAposPesquisa();
+					}
 				}
 
 				private void preNomeIconeRefer() {
