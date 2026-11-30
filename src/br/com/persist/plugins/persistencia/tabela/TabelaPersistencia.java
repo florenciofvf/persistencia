@@ -456,7 +456,7 @@ public class TabelaPersistencia extends Table {
 			addMenuItem(copiarNomeColunaConcatAcao);
 			addMenuItem(copiarNomeColunaAcao);
 			addMenuItem(true, excluirValorColunaAcao);
-			addMenuItem(true, orderByColunaINAcao);
+			addMenuItem(true, orderByColunaINAcao).setToolTipText(TabelaMensagens.getString("hint.order_by_coluna_IN"));
 			add(true, new MenuColocarColuna("label.copiar_nome_coluna_concat_n", true, false));
 			add(new MenuColocarColuna("label.copiar_nome_coluna_concat_l", false, true));
 			add(new MenuColocarColuna("label.copiar_nome_coluna_concat_t", false, false));
