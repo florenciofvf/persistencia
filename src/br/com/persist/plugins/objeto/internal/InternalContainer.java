@@ -3538,6 +3538,7 @@ public class InternalContainer extends Panel
 								larguraRotulos();
 								configurarAltura();
 								habilitarPesquisas();
+								setConexaoModelo();
 							} catch (Exception ex) {
 								Util.mensagem(InternalContainer.this, ex.getMessage());
 							}
