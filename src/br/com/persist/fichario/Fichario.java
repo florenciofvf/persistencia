@@ -537,6 +537,9 @@ public class Fichario extends TabbedPane implements WindowHandler {
 
 		@Override
 		public void mouseDragged(MouseEvent e) {
+			if (Preferencias.isAbortarArrastoAbasFichario()) {
+				return;
+			}
 			if (rectangle != null) {
 				int recX = e.getX();
 				int recY = e.getY();
@@ -564,6 +567,9 @@ public class Fichario extends TabbedPane implements WindowHandler {
 		}
 
 		private void inverter(int origem, int destino) {
+			if (Preferencias.isAbortarArrastoAbasFichario()) {
+				return;
+			}
 			Component tab = getTabComponentAt(origem);
 			Component cmp = getComponentAt(origem);
 			String hint = getToolTipTextAt(origem);
