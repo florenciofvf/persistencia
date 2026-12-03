@@ -67,6 +67,7 @@ public class ObjetoSuperficieUtil {
 	private static void salvarAtributos(ObjetoSuperficie superficie, Conexao conexao, XMLUtil util) {
 		util.abrirTag("fvf");
 		util.atributo("ajusteAutoForm", superficie.isAjusteAutoEmpilhaForm());
+		util.atributo("abortarArrastoObjetos", superficie.isAbortarArrastoObjetos());
 		util.atributo("abortarArrastoForm", superficie.isAbortarArrastoForm());
 		util.atributo("abortarResizeForm", superficie.isAbortarResizeForm());
 		util.atributo("ajusteLarguraForm", superficie.isAjusteAutoLarguraForm());

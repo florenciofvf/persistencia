@@ -48,6 +48,7 @@ public abstract class AbstratoDesktop extends JDesktopPane implements WindowHand
 
 	private class DesktopManagerInner extends DefaultDesktopManager {
 		private static final long serialVersionUID = 1L;
+		private boolean abortarArrastoObjetos;
 		private boolean abortarArrasto;
 		private boolean abortarResize;
 
@@ -68,12 +69,20 @@ public abstract class AbstratoDesktop extends JDesktopPane implements WindowHand
 		}
 	}
 
+	public void setAbortarArrastoObjetos(boolean b) {
+		desktopManagerInner.abortarArrastoObjetos = b;
+	}
+
 	public void setAbortarArrastoForm(boolean b) {
 		desktopManagerInner.abortarArrasto = b;
 	}
 
 	public void setAbortarResizeForm(boolean b) {
 		desktopManagerInner.abortarResize = b;
+	}
+
+	public boolean isAbortarArrastoObjetos() {
+		return desktopManagerInner.abortarArrastoObjetos;
 	}
 
 	public boolean isAbortarArrastoForm() {

@@ -8,6 +8,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import br.com.persist.plugins.objeto.internal.InternalForm;
 
 public class ObjetoColetor {
+	private final AtomicBoolean abortarArrastoObjetos;
 	private final AtomicBoolean abortarArrastoForm;
 	private final AtomicBoolean abortarResizeForm;
 	private final AtomicBoolean ajusteLarguraForm;
@@ -23,6 +24,7 @@ public class ObjetoColetor {
 	private String arquivoVinculo;
 
 	public ObjetoColetor() {
+		abortarArrastoObjetos = new AtomicBoolean();
 		abortarArrastoForm = new AtomicBoolean();
 		abortarResizeForm = new AtomicBoolean();
 		ajusteLarguraForm = new AtomicBoolean();
@@ -41,6 +43,7 @@ public class ObjetoColetor {
 		if (sbConexao.length() > 0) {
 			sbConexao.delete(0, sbConexao.length());
 		}
+		abortarArrastoObjetos.set(false);
 		abortarArrastoForm.set(false);
 		abortarResizeForm.set(false);
 		ajusteLarguraForm.set(false);
@@ -61,6 +64,10 @@ public class ObjetoColetor {
 
 	public AtomicBoolean getAjusteAutoForm() {
 		return ajusteAutoForm;
+	}
+
+	public AtomicBoolean getAbortarArrastoObjetos() {
+		return abortarArrastoObjetos;
 	}
 
 	public AtomicBoolean getAbortarArrastoForm() {

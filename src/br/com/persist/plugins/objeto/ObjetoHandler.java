@@ -72,6 +72,7 @@ public class ObjetoHandler extends XMLHandler {
 	}
 
 	private void processarRaiz(Attributes attributes) {
+		coletor.getAbortarArrastoObjetos().set(Boolean.parseBoolean(attributes.getValue("abortarArrastoObjetos")));
 		coletor.getAbortarArrastoForm().set(Boolean.parseBoolean(attributes.getValue("abortarArrastoForm")));
 		coletor.getAbortarResizeForm().set(Boolean.parseBoolean(attributes.getValue("abortarResizeForm")));
 		coletor.getAjusteLarguraForm().set(Boolean.parseBoolean(attributes.getValue("ajusteLarguraForm")));

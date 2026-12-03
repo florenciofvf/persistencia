@@ -212,6 +212,7 @@ public class ObjetoContainer extends AbstratoContainer implements PluginBasico {
 		private CheckBox chkAjusteAutoEmpilhaForm = new CheckBox();
 		private CheckBox chkAjusteAutoLarguraForm = new CheckBox();
 		private CheckBox chkAbortarArrastoIntForm = new CheckBox();
+		private CheckBox chkAbortarArrastoObjetos = new CheckBox();
 		private CheckBox chkAbortarResizeIntForm = new CheckBox();
 		private TextField txtPrefixoNomeTabela = new TextField(5);
 		private TextField txtArquivoVinculo = new TextField(20);
@@ -236,6 +237,7 @@ public class ObjetoContainer extends AbstratoContainer implements PluginBasico {
 			add(true, chkAjusteAutoEmpilhaForm);
 			add(chkAjusteAutoLarguraForm);
 			add(chkAbortarArrastoIntForm);
+			add(chkAbortarArrastoObjetos);
 			add(chkAbortarResizeIntForm);
 			add(true, comboConexao);
 			add(true, buttonInfo);
@@ -260,6 +262,7 @@ public class ObjetoContainer extends AbstratoContainer implements PluginBasico {
 			remove(chkAjusteAutoEmpilhaForm);
 			remove(chkAjusteAutoLarguraForm);
 			remove(chkAbortarArrastoIntForm);
+			remove(chkAbortarArrastoObjetos);
 			remove(chkAbortarResizeIntForm);
 			remove(comboConexao);
 			remove(buttonInfo);
@@ -282,6 +285,7 @@ public class ObjetoContainer extends AbstratoContainer implements PluginBasico {
 		}
 
 		private void configurar() {
+			chkAbortarArrastoObjetos.setToolTipText(ObjetoMensagens.getString("label.abortar_arrasto_objetos"));
 			chkAbortarArrastoIntForm.setToolTipText(ObjetoMensagens.getString("label.abortar_arrasto_form"));
 			chkAjusteAutoLarguraForm.setToolTipText(ObjetoMensagens.getString("label.ajuste_largura_form"));
 			chkAbortarResizeIntForm.setToolTipText(ObjetoMensagens.getString("label.abortar_resize_form"));
@@ -309,6 +313,7 @@ public class ObjetoContainer extends AbstratoContainer implements PluginBasico {
 			chkAjusteAutoEmpilhaForm.addActionListener(e -> setAjusteAutoEmpilhaForm());
 			chkAjusteAutoLarguraForm.addActionListener(e -> setAjusteAutoLarguraForm());
 			chkAbortarArrastoIntForm.addActionListener(e -> setAbortarArrastoIntForm());
+			chkAbortarArrastoObjetos.addActionListener(e -> setAbortarArrastoObjetos());
 			chkAbortarResizeIntForm.addActionListener(e -> setAbortarResizeIntForm());
 			txtArquivoVinculo.addFocusListener(focusListenerArquivoVinculo);
 			txtArquivoVinculo.addActionListener(e -> setArquivoVinculo());
@@ -412,6 +417,10 @@ public class ObjetoContainer extends AbstratoContainer implements PluginBasico {
 
 		private void setAbortarArrastoIntForm() {
 			objetoSuperficie.setAbortarArrastoForm(chkAbortarArrastoIntForm.isSelected());
+		}
+
+		private void setAbortarArrastoObjetos() {
+			objetoSuperficie.setAbortarArrastoObjetos(chkAbortarArrastoObjetos.isSelected());
 		}
 
 		private void setAbortarResizeIntForm() {
@@ -889,10 +898,12 @@ public class ObjetoContainer extends AbstratoContainer implements PluginBasico {
 		if (conexao != null && conexaoSel != null && conexaoSel.equals(conexao)) {
 			adicionarInternalFormulario(conexao, coletor, config);
 		}
+		toolbar.chkAbortarArrastoObjetos.setSelected(coletor.getAbortarArrastoObjetos().get());
 		toolbar.chkAbortarArrastoIntForm.setSelected(coletor.getAbortarArrastoForm().get());
 		toolbar.chkAjusteAutoLarguraForm.setSelected(coletor.getAjusteLarguraForm().get());
 		toolbar.chkAbortarResizeIntForm.setSelected(coletor.getAbortarResizeForm().get());
 		toolbar.chkAjusteAutoEmpilhaForm.setSelected(coletor.getAjusteAutoForm().get());
+		objetoSuperficie.setAbortarArrastoObjetos(coletor.getAbortarArrastoObjetos().get());
 		objetoSuperficie.setAjusteAutoLarguraForm(coletor.getAjusteLarguraForm().get());
 		objetoSuperficie.setAbortarArrastoForm(coletor.getAbortarArrastoForm().get());
 		objetoSuperficie.setAjusteAutoEmpilhaForm(coletor.getAjusteAutoForm().get());
