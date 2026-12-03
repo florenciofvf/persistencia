@@ -17,6 +17,7 @@ public class ObjetoPreferencia {
 	private static int tipoDestaqueFormulario;
 	private static boolean abrirAutoDestacado;
 	private static Color corAntesTotalRecente;
+	private static boolean exibirConteudoBlob;
 	private static int intervaloPesquisaAuto;
 	private static float nivelTransparencia;
 	private static int intervaloComparacao;
@@ -205,5 +206,13 @@ public class ObjetoPreferencia {
 
 	public static void setTentarMostrarColunaDestacada(boolean tentarMostrarColunaDestacada) {
 		ObjetoPreferencia.tentarMostrarColunaDestacada = tentarMostrarColunaDestacada;
+	}
+
+	public static boolean isExibirConteudoBlob() {
+		return exibirConteudoBlob;
+	}
+
+	public static void setExibirConteudoBlob(boolean exibirConteudoBlob) {
+		ObjetoPreferencia.exibirConteudoBlob = exibirConteudoBlob;
 	}
 }

@@ -39,6 +39,8 @@ public class ObjetoConfiguracao extends AbstratoConfiguracao {
 			ObjetoMensagens.getString("label.mouseWheelTitleFormInternalTopDown"), false);
 	private final CheckBox chkExibirTotalColunasTabela = new CheckBox(
 			ObjetoMensagens.getString("label.exibirTotalColunasTabelaTitle"), false);
+	private final CheckBox chkExibirConteudoBlob = new CheckBox(ObjetoMensagens.getString("label.exibirConteudoBlob"),
+			false);
 	private final CheckBox chkHabitEsquemaTabelaAlter = new CheckBox(
 			ObjetoMensagens.getString("label.habilitadoEsquemaTabelaAlter"), false);
 	private final CheckBox chkHabitInnerJoinsObj = new CheckBox(
@@ -111,6 +113,7 @@ public class ObjetoConfiguracao extends AbstratoConfiguracao {
 		chkPesquisaFormInternalLazy.setSelected(ObjetoPreferencia.isPesquisaFormInternalLazy());
 		chkHabitInnerJoinsObj.setSelected(ObjetoPreferencia.isHabilitadoInnerJoinsObjeto());
 		chkAtivarAbrirAutoDestac.setSelected(ObjetoPreferencia.isAbrirAutoDestacado());
+		chkExibirConteudoBlob.setSelected(ObjetoPreferencia.isExibirConteudoBlob());
 		chkAtivarAbrirAuto.setSelected(ObjetoPreferencia.isAbrirAuto());
 
 		Muro muro = new Muro();
@@ -123,7 +126,7 @@ public class ObjetoConfiguracao extends AbstratoConfiguracao {
 				criarLabelTitulo("label.titulo_cor_total_recente"), new PainelCorTotalRecente(),
 				chkPesquisaFormInternalLazy, chkExibirTotalColunasTabela, chkMoverTopoFormOrigemPesquisa,
 				chkHabitEsquemaTabelaAlter, chkHabitInnerJoinsObj, chkMouseWheelTitleFormInternalTopDown,
-				chkTentarMostrarColunaDestacada));
+				chkTentarMostrarColunaDestacada, chkExibirConteudoBlob));
 		muro.camada(Muro.panelGrid(chkAtivarAbrirAuto, chkAtivarAbrirAutoDestac, tituloDestacado, panelDestacados,
 				tituloDestacForm, panelDestacForm));
 		muro.camada(Muro
@@ -180,6 +183,8 @@ public class ObjetoConfiguracao extends AbstratoConfiguracao {
 				e -> ObjetoPreferencia.setHabilitadoEsquemaTabelaAlter(chkHabitEsquemaTabelaAlter.isSelected()));
 		chkExibirTotalColunasTabela.addActionListener(
 				e -> ObjetoPreferencia.setExibirTotalColunasTabela(chkExibirTotalColunasTabela.isSelected()));
+		chkExibirConteudoBlob
+				.addActionListener(e -> ObjetoPreferencia.setExibirConteudoBlob(chkExibirConteudoBlob.isSelected()));
 		chkPesquisaFormInternalLazy.addActionListener(
 				e -> ObjetoPreferencia.setPesquisaFormInternalLazy(chkPesquisaFormInternalLazy.isSelected()));
 		chkMouseWheelTitleFormInternalTopDown.addActionListener(e -> ObjetoPreferencia

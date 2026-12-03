@@ -651,6 +651,7 @@ public class InternalContainer extends Panel
 			objeto.setSequenciasAlterado(false);
 			objeto.setMapaSequencias(ObjetoUtil.criarMapeamentoChaveValor(objeto.getSequencias(), false));
 		}
+		param.setLerConteudoBlob(ObjetoPreferencia.isExibirConteudoBlob());
 		param.setMapaFuncoes(conexao.getMapaTiposFuncoes());
 		param.setMapaSequencia(objeto.getMapaSequencias());
 		param.setColunasChave(objeto.getChavesArray());
