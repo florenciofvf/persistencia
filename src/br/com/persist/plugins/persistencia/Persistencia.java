@@ -1,6 +1,8 @@
 package br.com.persist.plugins.persistencia;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -331,8 +333,8 @@ public class Persistencia {
 			while (rs.next()) {
 				List<Object> registro = new ArrayList<>();
 				for (int i = 1; i <= qtdColunas; i++) {
-					Object valor = colunas.get(i - 1).isBlob() ? "BLOB" : rs.getString(i);
-					registro.add(valor == null ? Constantes.VAZIO : valor);
+					Object valor = getValor(parametros, colunas.get(i - 1), i, rs);
+					registro.add(valor);
 				}
 				if (parametros.isComColunaInfo()) {
 					registro.add(Constantes.VAZIO);
@@ -343,6 +345,26 @@ public class Persistencia {
 		} catch (Exception ex) {
 			throw new PersistenciaException(ex);
 		}
+	}
+
+	private static String getValor(PersistenciaModelo.Parametros parametros, Coluna coluna, int indice, ResultSet rs)
+			throws SQLException, IOException {
+		String valor = null;
+		if (coluna.isBlob()) {
+			if (parametros.isLerConteudoBlob()) {
+				valor = lerConteudoBlob(indice, rs);
+			} else {
+				valor = "BLOB";
+			}
+		} else {
+			valor = rs.getString(indice);
+		}
+		return valor == null ? Constantes.VAZIO : valor;
+	}
+
+	private static String lerConteudoBlob(int indice, ResultSet rs) throws SQLException, IOException {
+		InputStream is = rs.getBinaryStream(indice);
+		return Util.getString(is);
 	}
 
 	private static List<Coluna> criarColunas(ResultSetMetaData rsmd, String[] chaves, boolean colunaInfo,

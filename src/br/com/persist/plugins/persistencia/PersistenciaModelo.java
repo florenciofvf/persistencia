@@ -62,6 +62,7 @@ public class PersistenciaModelo implements TableModel {
 	public static class Parametros {
 		private Map<String, String> mapaSequencia;
 		private Map<String, String> mapaFuncoes;
+		private boolean lerConteudoBlob;
 		private final Conexao conexao;
 		private final String consulta;
 		private String[] colunasChave;
@@ -125,6 +126,14 @@ public class PersistenciaModelo implements TableModel {
 
 		public String getConsulta() {
 			return consulta;
+		}
+
+		public boolean isLerConteudoBlob() {
+			return lerConteudoBlob;
+		}
+
+		public void setLerConteudoBlob(boolean lerConteudoBlob) {
+			this.lerConteudoBlob = lerConteudoBlob;
 		}
 	}
 
