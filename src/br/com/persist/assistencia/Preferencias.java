@@ -32,6 +32,7 @@ public class Preferencias {
 	private static final String ARQ_PREF = "preferencias";
 	private static final Logger LOG = Logger.getGlobal();
 	private static final String LA_500_300 = "500,300";
+	private static boolean abortarArrastoAbasFichario;
 	private static boolean exibirTotalBytesClonados;
 	private static boolean desenharEspacoRetornoTab;
 	private static boolean fecharComESCFormulario;
@@ -68,6 +69,7 @@ public class Preferencias {
 		Preferences pref = Preferences.userNodeForPackage(Formulario.class);
 		aplicarLarguraAoAbrirArquivoObjeto = pref.getBoolean("aplicar_largura_abrir_arquivo_objeto", false);
 		aplicarAlturaAoAbrirArquivoObjeto = pref.getBoolean("aplicar_altura_abrir_arquivo_objeto", false);
+		abortarArrastoAbasFichario = pref.getBoolean("abortar_arrasto_abas_fichario", false);
 		desenharEspacoRetornoTab = pref.getBoolean("desenhar_espaco_retorno_tab", false);
 		TextEditor.setPaintERT(desenharEspacoRetornoTab);
 		posicaoAbaFichario = pref.getInt("posicao_aba_fichario", SwingConstantes.TOP);
@@ -117,6 +119,7 @@ public class Preferencias {
 		Preferences pref = Preferences.userNodeForPackage(Formulario.class);
 		pref.putBoolean("aplicar_largura_abrir_arquivo_objeto", aplicarLarguraAoAbrirArquivoObjeto);
 		pref.putBoolean("aplicar_altura_abrir_arquivo_objeto", aplicarAlturaAoAbrirArquivoObjeto);
+		pref.putBoolean("abortar_arrasto_abas_fichario", abortarArrastoAbasFichario);
 		pref.putBoolean("desenhar_espaco_retorno_tab", desenharEspacoRetornoTab);
 		pref.putBoolean("fechar_com_ESC_formulario", fecharComESCFormulario);
 		pref.putBoolean("abrir_formulario_direita", abrirFormularioDireita);
@@ -390,6 +393,14 @@ public class Preferencias {
 
 	public static void setExibirTotalBytesClonados(boolean exibirTotalBytesClonados) {
 		Preferencias.exibirTotalBytesClonados = exibirTotalBytesClonados;
+	}
+
+	public static boolean isAbortarArrastoAbasFichario() {
+		return abortarArrastoAbasFichario;
+	}
+
+	public static void setAbortarArrastoAbasFichario(boolean abortarArrastoAbasFichario) {
+		Preferencias.abortarArrastoAbasFichario = abortarArrastoAbasFichario;
 	}
 
 	public static void setFontPreferencia(Font font) {

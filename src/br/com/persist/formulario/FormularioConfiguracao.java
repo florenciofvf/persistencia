@@ -43,6 +43,7 @@ public class FormularioConfiguracao extends AbstratoConfiguracao {
 			.getAvailableFontFamilyNames();
 	private final CheckBox chkAplicarLarguraAoAbrirArquivo = criarCheckBox("label.aplicar_largura_ao_abrir_arq_objeto");
 	private final CheckBox chkAplicarAlturaAoAbrirArquivo = criarCheckBox("label.aplicar_altura_ao_abrir_arq_objeto");
+	private final CheckBox chkAbortarArrastoAbasFichario = criarCheckBox("label.abortar_arrasto_abas_fichario");
 	private final CheckBox chkFecharComESCFormulario = criarCheckBox("label.fechar_com_esc_formulario");
 	private final CheckBox chkAbrirFormularioDireita = criarCheckBox("label.abrir_formulario_direita");
 	private final CheckBox chkAbrirFormularioAbaixo = criarCheckBox("label.abrir_formulario_abaixo");
@@ -88,6 +89,7 @@ public class FormularioConfiguracao extends AbstratoConfiguracao {
 		chkAplicarLarguraAoAbrirArquivo.setSelected(Preferencias.isAplicarLarguraAoAbrirArquivoObjeto());
 		chkAplicarAlturaAoAbrirArquivo.setSelected(Preferencias.isAplicarAlturaAoAbrirArquivoObjeto());
 		PanelCenter panelPosicoes = criarPainelGrupo(posicoes, Preferencias.getPosicaoAbaFichario());
+		chkAbortarArrastoAbasFichario.setSelected(Preferencias.isAbortarArrastoAbasFichario());
 		chkAbrirFormularioDireita.setSelected(Preferencias.isAbrirFormularioDireita());
 		chkFecharComESCFormulario.setSelected(Preferencias.isFecharComESCFormulario());
 		chkAbrirFormularioAbaixo.setSelected(Preferencias.isAbrirFormularioAbaixo());
@@ -127,9 +129,9 @@ public class FormularioConfiguracao extends AbstratoConfiguracao {
 				new PanelCenter(buttonAplicarLA)));
 		muro.camada(Muro.panelGridBorderBottom(new PanelCenter(buttonConectaDesconecta)));
 		muro.camada(Muro.panelGrid(chkAplicarLarguraAoAbrirArquivo, chkAplicarAlturaAoAbrirArquivo,
-				chkDesenharERTEditor, chkMonitorPreferencial, chkAbrirFormularioDireita, chkAbrirFormularioAbaixo,
-				chkFecharComESCFormulario, chkFecharComESCInternal, chkFecharComESCDialogo, chkTituloAbaMin,
-				chkFicharioScroll));
+				chkAbortarArrastoAbasFichario, chkDesenharERTEditor, chkMonitorPreferencial, chkAbrirFormularioDireita,
+				chkAbrirFormularioAbaixo, chkFecharComESCFormulario, chkFecharComESCInternal, chkFecharComESCDialogo,
+				chkTituloAbaMin, chkFicharioScroll));
 		if (Preferencias.isMonitorPreferencial()) {
 			Point location = formulario.getLocation();
 			String pref = Preferencias.getString(Constantes.GC_PREFERENCIAL);
@@ -174,6 +176,8 @@ public class FormularioConfiguracao extends AbstratoConfiguracao {
 		chkTituloAbaMin.addActionListener(e -> Preferencias.setTituloAbaMin(chkTituloAbaMin.isSelected()));
 		chkAplicarAlturaAoAbrirArquivo.addActionListener(
 				e -> Preferencias.setAplicarAlturaAoAbrirArquivoObjeto(chkAplicarAlturaAoAbrirArquivo.isSelected()));
+		chkAbortarArrastoAbasFichario.addActionListener(
+				e -> Preferencias.setAbortarArrastoAbasFichario(chkAbortarArrastoAbasFichario.isSelected()));
 		txtFormDialogo.addActionListener(e -> Preferencias.setFormDialogo(txtFormDialogo.getText()));
 		buttonConectaDesconecta.addActionListener(e -> buttonConectaDesconectaHandler());
 		txtDefinirLargura.addActionListener(e -> definirLargura());
