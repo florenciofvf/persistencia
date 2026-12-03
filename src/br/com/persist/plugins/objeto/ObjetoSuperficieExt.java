@@ -97,6 +97,9 @@ public class ObjetoSuperficieExt extends ObjetoSuperficie {
 
 		@Override
 		public void mouseDragged(MouseEvent e) {
+			if (isAbortarArrastoObjetos()) {
+				return;
+			}
 			boolean shift = e.isShiftDown();
 			boolean alt = e.isAltDown();
 			int recX = e.getX();
@@ -393,6 +396,9 @@ public class ObjetoSuperficieExt extends ObjetoSuperficie {
 
 		@Override
 		public void mouseDragged(MouseEvent e) {
+			if (isAbortarArrastoObjetos()) {
+				return;
+			}
 			boolean shift = e.isShiftDown();
 			boolean alt = e.isAltDown();
 			boolean movimentou = false;
