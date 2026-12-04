@@ -246,7 +246,7 @@ public class MetadadoContainer extends AbstratoContainer implements MetadadoTree
 						builder.append(Constantes.QL);
 						String nomeEncode = item.getName();
 						String nomeDecode = Base64Util.retornarBase64(nomeEncode);
-						builder.append(nomeEncode + "=" + nomeDecode);
+						builder.append(nomeEncode + "[" + nomeDecode + "]");
 					} catch (Exception ex) {
 						Util.stackTraceAndMessage(item.getName(), ex, MetadadoContainer.this);
 					}
