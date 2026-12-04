@@ -140,6 +140,7 @@ public class MetadadoContainer extends AbstratoContainer implements MetadadoTree
 	}
 
 	private class Toolbar extends BarraButton implements ActionListener {
+		private ButtonInfoSalvos buttonInfoSalvos = new ButtonInfoSalvos();
 		private ButtonInfoDiff buttonInfoDiff = new ButtonInfoDiff();
 		private final ProgressBar progresso = new ProgressBar();
 		private ButtonInfo buttonInfo = new ButtonInfo();
@@ -151,6 +152,7 @@ public class MetadadoContainer extends AbstratoContainer implements MetadadoTree
 					SALVAR);
 			add(buttonInfo);
 			add(true, comboConexao);
+			add(buttonInfoSalvos);
 			add(txtPesquisa);
 			add(chkPorParte);
 			add(label);
@@ -216,6 +218,41 @@ public class MetadadoContainer extends AbstratoContainer implements MetadadoTree
 
 		void adicionadoAoFichario() {
 			buttonDestacar.estadoFichario();
+		}
+
+		private class ButtonInfoSalvos extends ButtonPopup {
+			private static final long serialVersionUID = 1L;
+			private Action metadadosSalvosAcao = acaoMenu("label.metadados_salvos");
+
+			private ButtonInfoSalvos() {
+				super("label.salvos", Icones.INFO);
+				addMenuItem(metadadosSalvosAcao);
+				metadadosSalvosAcao.setActionListener(e -> exibirSalvos());
+			}
+
+			private void exibirSalvos() {
+				File[] files = file.listFiles();
+				if (files == null) {
+					Util.mensagem(MetadadoContainer.this, "Files[] null");
+					return;
+				}
+				if (files.length == 0) {
+					Util.mensagem(MetadadoContainer.this, "files.length == 0");
+					return;
+				}
+				StringBuilder builder = new StringBuilder("TOTAL = " + files.length + Constantes.QL);
+				for (File item : files) {
+					try {
+						builder.append(Constantes.QL);
+						String nomeEncode = item.getName();
+						String nomeDecode = Base64Util.retornarBase64(nomeEncode);
+						builder.append(nomeEncode + "=" + nomeDecode);
+					} catch (Exception ex) {
+						Util.stackTraceAndMessage(item.getName(), ex, MetadadoContainer.this);
+					}
+				}
+				Util.mensagemFormulario(MetadadoContainer.this, builder.toString());
+			}
 		}
 
 		private class ButtonInfoDiff extends ButtonPopup {
