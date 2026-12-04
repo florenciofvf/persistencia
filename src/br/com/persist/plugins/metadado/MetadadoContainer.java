@@ -237,7 +237,7 @@ public class MetadadoContainer extends AbstratoContainer implements MetadadoTree
 					return;
 				}
 				if (files.length == 0) {
-					Util.mensagem(MetadadoContainer.this, "files.length == 0");
+					Util.mensagem(MetadadoContainer.this, MetadadoMensagens.getString("msg.nenhum_arquivo_salvo"));
 					return;
 				}
 				StringBuilder builder = new StringBuilder("TOTAL = " + files.length + Constantes.QL);
