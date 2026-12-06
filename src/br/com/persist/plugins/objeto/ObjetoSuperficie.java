@@ -948,6 +948,24 @@ abstract class ThreadAbstrato extends Thread {
 	@Override
 	public void run() {
 	}
+
+	void incluir(Objeto info) {
+		String id = info.getId();
+		ObjetoSuperficieUtil.processarIDObjeto(superficie, info, id, Constantes.SEP2);
+		Objeto origem = info.associado;
+		superficie.excluir(origem.associado);
+		superficie.addObjeto(info);
+		origem.associado = info;
+		origem.configLocalAssociado();
+	}
+
+	void processarFinal(boolean processado, String chave) {
+		if (processado) {
+			label.setText(getString(chave));
+			restaurarMemento();
+			repaint();
+		}
+	}
 }
 
 class ThreadTotal extends ThreadAbstrato {
@@ -971,25 +989,21 @@ class ThreadTotal extends ThreadAbstrato {
 		boolean processado = false;
 		setItensEnabled(false);
 		int atual = 0;
-		List<Objeto> novos = new ArrayList<>();
 		for (Objeto item : superficie.getObjetos()) {
 			if (!Util.isEmpty(item.getTabela())) {
 				try {
-					String[] array = { "0", "0" };
-					String suf = " (" + (++atual) + " / " + total + ")";
-					setText(getString("label.totalizando_id", item.getId()) + suf);
-					if (!Preferencias.isDesconectado()) {
-						Connection conn = ConexaoProvedor.getConnection(conexao);
-						String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
-								item.getTabela(), null);
-						array = Persistencia.getTotalRegistros(conn, aposFROM);
-					}
+					String sufixo = " (" + (++atual) + " / " + total + ")";
+					setText(getString("label.totalizando_id", item.getId()) + sufixo);
+					Connection conn = ConexaoProvedor.getConnection(conexao);
+					String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
+							item.getTabela(), null);
+					String[] array = Persistencia.getTotalRegistros(conn, aposFROM);
 					item.setCorFonte(ObjetoPreferencia.getCorTotalAtual());
 					item.setTotalRegistros(Long.parseLong(array[1]));
 					if (exibirTotal) {
-						processarTotal(item, fm, novos);
+						processarTotal(item, fm);
 					}
-					setText(getString("label.totalizado_id", item.getId()) + suf);
+					setText(getString("label.totalizado_id", item.getId()) + sufixo);
 					processado = true;
 					repaint();
 					sleepIntervaloComparacao();
@@ -999,43 +1013,21 @@ class ThreadTotal extends ThreadAbstrato {
 				}
 			}
 		}
-		processarFinal(processado, novos);
+		processarFinal(processado, "label.threadTotalAtual");
 		setItensEnabled(true);
 	}
 
-	private void processarTotal(Objeto objeto, FontMetrics fm, List<Objeto> novos) throws AssistenciaException {
-		objeto.setCorFonte(ObjetoPreferencia.getCorComparaRec());
+	private void processarTotal(Objeto objeto, FontMetrics fm) throws AssistenciaException {
 		objeto.larguraId = fm.stringWidth(objeto.getId());
 		Objeto info = new Objeto(0, 0, "create2");
+		info.setCorFonte(ObjetoPreferencia.getCorTotalAtual());
 		info.setDeslocamentoXId(objeto.getDeslocamentoXId());
 		info.setDeslocamentoYId(objeto.getDeslocamentoYId());
 		info.setId("" + objeto.getTotalRegistros());
-		info.setCorFonte(objeto.getCorFonte());
 		info.setIdSub(info.getId());
 		info.setTransparente(true);
 		info.associado = objeto;
-		novos.add(info);
-	}
-
-	private void processarFinal(boolean processado, List<Objeto> novos) {
-		if (processado) {
-			label.setText(getString("label.threadTotalAtual"));
-			for (Objeto item : novos) {
-				incluir(item);
-			}
-			restaurarMemento();
-			repaint();
-		}
-	}
-
-	private void incluir(Objeto info) {
-		String id = info.getId();
-		ObjetoSuperficieUtil.processarIDObjeto(superficie, info, id, Constantes.SEP2);
-		Objeto origem = info.associado;
-		superficie.excluir(origem.associado);
-		superficie.addObjeto(info);
-		origem.associado = info;
-		origem.configLocalAssociado();
+		incluir(info);
 	}
 }
 
@@ -1057,21 +1049,18 @@ class ThreadRecente extends ThreadAbstrato {
 		boolean processado = false;
 		setItensEnabled(false);
 		int atual = 0;
-		List<Objeto> novos = new ArrayList<>();
 		for (Objeto item : superficie.getObjetos()) {
 			if (!Util.isEmpty(item.getTabela())) {
 				try {
-					String[] array = { "0", "0" };
-					String suf = " (" + (++atual) + " / " + total + ")";
-					setText(getString("label.comparando_id", item.getId()) + suf);
-					if (!Preferencias.isDesconectado()) {
-						Connection conn = ConexaoProvedor.getConnection(conexao);
-						String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
-								item.getTabela(), null);
-						array = Persistencia.getTotalRegistros(conn, aposFROM);
-					}
-					processarRecente(item, Integer.parseInt(array[1]), fm, novos);
-					setText(getString("label.comparado_id", item.getId()) + suf);
+					String sufixo = " (" + (++atual) + " / " + total + ")";
+					setText(getString("label.comparando_id", item.getId()) + sufixo);
+					Connection conn = ConexaoProvedor.getConnection(conexao);
+					String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
+							item.getTabela(), null);
+					String[] array = Persistencia.getTotalRegistros(conn, aposFROM);
+					item.setCorFonte(ObjetoPreferencia.getCorComparaRec());
+					processarRecente(item, Integer.parseInt(array[1]), fm);
+					setText(getString("label.comparado_id", item.getId()) + sufixo);
 					processado = true;
 					repaint();
 					sleepIntervaloComparacao();
@@ -1081,20 +1070,11 @@ class ThreadRecente extends ThreadAbstrato {
 				}
 			}
 		}
-		if (processado) {
-			label.setText(getString("label.threadCompRecente"));
-			for (Objeto item : novos) {
-				incluir(item);
-			}
-			restaurarMemento();
-			repaint();
-		}
+		processarFinal(processado, "label.threadCompRecente");
 		setItensEnabled(true);
 	}
 
-	private void processarRecente(Objeto objeto, int totalRegistros, FontMetrics fm, List<Objeto> novos)
-			throws AssistenciaException {
-		objeto.setCorFonte(ObjetoPreferencia.getCorComparaRec());
+	private void processarRecente(Objeto objeto, int totalRegistros, FontMetrics fm) throws AssistenciaException {
 		long diff = totalRegistros - objeto.getTotalRegistros();
 		if (diff == 0) {
 			return;
@@ -1107,23 +1087,13 @@ class ThreadRecente extends ThreadAbstrato {
 		} else {
 			id = objeto.getTotalRegistros() + "" + diff + "=" + totalRegistros;
 		}
-		info.setId(id);
+		info.setCorFonte(ObjetoPreferencia.getCorComparaRec());
 		info.setDeslocamentoXId(objeto.getDeslocamentoXId());
 		info.setDeslocamentoYId(objeto.getDeslocamentoYId());
-		info.setCorFonte(objeto.getCorFonte());
 		info.setTransparente(true);
 		info.associado = objeto;
-		novos.add(info);
-	}
-
-	private void incluir(Objeto info) {
-		String id = info.getId();
-		ObjetoSuperficieUtil.processarIDObjeto(superficie, info, id, Constantes.SEP2);
-		Objeto origem = info.associado;
-		superficie.excluir(origem.associado);
-		superficie.addObjeto(info);
-		origem.associado = info;
-		origem.configLocalAssociado();
+		info.setId(id);
+		incluir(info);
 	}
 }
 
