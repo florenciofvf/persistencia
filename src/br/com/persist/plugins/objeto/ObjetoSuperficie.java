@@ -990,27 +990,28 @@ class ThreadTotal extends ThreadAbstrato {
 		setItensEnabled(false);
 		int atual = 0;
 		for (Objeto item : superficie.getObjetos()) {
-			if (!Util.isEmpty(item.getTabela())) {
-				try {
-					String sufixo = " (" + (++atual) + " / " + total + ")";
-					setText(getString("label.totalizando_id", item.getId()) + sufixo);
-					Connection conn = ConexaoProvedor.getConnection(conexao);
-					String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
-							item.getTabela(), null);
-					String[] array = Persistencia.getTotalRegistros(conn, aposFROM);
-					item.setCorFonte(ObjetoPreferencia.getCorTotalAtual());
-					item.setTotalRegistros(Long.parseLong(array[1]));
-					if (exibirTotal) {
-						processarTotal(item, fm);
-					}
-					setText(getString("label.totalizado_id", item.getId()) + sufixo);
-					processado = true;
-					repaint();
-					sleepIntervaloComparacao();
-				} catch (Exception ex) {
-					Util.stackTraceAndMessage("TOTAL", ex, superficie);
-					Thread.currentThread().interrupt();
+			if (item == null || Util.isEmpty(item.getTabela())) {
+				continue;
+			}
+			try {
+				String sufixo = " (" + (++atual) + " / " + total + ")";
+				setText(getString("label.totalizando_id", item.getId()) + sufixo);
+				Connection conn = ConexaoProvedor.getConnection(conexao);
+				String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
+						item.getTabela(), null);
+				String[] array = Persistencia.getTotalRegistros(conn, aposFROM);
+				item.setCorFonte(ObjetoPreferencia.getCorTotalAtual());
+				item.setTotalRegistros(Long.parseLong(array[1]));
+				if (exibirTotal) {
+					processarTotal(item, fm);
 				}
+				setText(getString("label.totalizado_id", item.getId()) + sufixo);
+				processado = true;
+				repaint();
+				sleepIntervaloComparacao();
+			} catch (Exception ex) {
+				Util.stackTraceAndMessage("TOTAL", ex, superficie);
+				Thread.currentThread().interrupt();
 			}
 		}
 		processarFinal(processado, "label.threadTotalAtual");
@@ -1050,24 +1051,25 @@ class ThreadRecente extends ThreadAbstrato {
 		setItensEnabled(false);
 		int atual = 0;
 		for (Objeto item : superficie.getObjetos()) {
-			if (!Util.isEmpty(item.getTabela())) {
-				try {
-					String sufixo = " (" + (++atual) + " / " + total + ")";
-					setText(getString("label.comparando_id", item.getId()) + sufixo);
-					Connection conn = ConexaoProvedor.getConnection(conexao);
-					String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
-							item.getTabela(), null);
-					String[] array = Persistencia.getTotalRegistros(conn, aposFROM);
-					item.setCorFonte(ObjetoPreferencia.getCorComparaRec());
-					processarRecente(item, Integer.parseInt(array[1]), fm);
-					setText(getString("label.comparado_id", item.getId()) + sufixo);
-					processado = true;
-					repaint();
-					sleepIntervaloComparacao();
-				} catch (Exception ex) {
-					Util.stackTraceAndMessage("RECENTE", ex, superficie);
-					Thread.currentThread().interrupt();
-				}
+			if (item == null || Util.isEmpty(item.getTabela())) {
+				continue;
+			}
+			try {
+				String sufixo = " (" + (++atual) + " / " + total + ")";
+				setText(getString("label.comparando_id", item.getId()) + sufixo);
+				Connection conn = ConexaoProvedor.getConnection(conexao);
+				String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
+						item.getTabela(), null);
+				String[] array = Persistencia.getTotalRegistros(conn, aposFROM);
+				item.setCorFonte(ObjetoPreferencia.getCorComparaRec());
+				processarRecente(item, Integer.parseInt(array[1]), fm);
+				setText(getString("label.comparado_id", item.getId()) + sufixo);
+				processado = true;
+				repaint();
+				sleepIntervaloComparacao();
+			} catch (Exception ex) {
+				Util.stackTraceAndMessage("RECENTE", ex, superficie);
+				Thread.currentThread().interrupt();
 			}
 		}
 		processarFinal(processado, "label.threadCompRecente");
