@@ -895,7 +895,7 @@ public abstract class ObjetoSuperficie extends Desktop implements ObjetoListener
 	}
 }
 
-abstract class ThreadComparacao extends Thread {
+abstract class ThreadAbstrato extends Thread {
 	final ObjetoSuperficie superficie;
 	final MenuItem[] menuItens;
 	final Conexao conexao;
@@ -903,7 +903,7 @@ abstract class ThreadComparacao extends Thread {
 	final Label label;
 	final int total;
 
-	ThreadComparacao(ObjetoSuperficie superficie, MenuItem[] menuItens, Conexao conexao, Label label, int total,
+	ThreadAbstrato(ObjetoSuperficie superficie, MenuItem[] menuItens, Conexao conexao, Label label, int total,
 			FontMetrics fm) {
 		this.superficie = superficie;
 		this.menuItens = menuItens;
@@ -936,8 +936,8 @@ abstract class ThreadComparacao extends Thread {
 	}
 
 	void restaurarMemento() {
-		for (Objeto objeto : superficie.getObjetos()) {
-			objeto.restaurarMemento();
+		for (Objeto item : superficie.getObjetos()) {
+			item.restaurarMemento();
 		}
 	}
 
@@ -950,7 +950,7 @@ abstract class ThreadComparacao extends Thread {
 	}
 }
 
-class ThreadTotal extends ThreadComparacao {
+class ThreadTotal extends ThreadAbstrato {
 	private boolean exibirTotal;
 
 	ThreadTotal(ObjetoSuperficie superficie, MenuItem[] menuItens, Conexao conexao, Label label, int total,
@@ -972,24 +972,24 @@ class ThreadTotal extends ThreadComparacao {
 		setItensEnabled(false);
 		int atual = 0;
 		List<Objeto> novos = new ArrayList<>();
-		for (Objeto objeto : superficie.getObjetos()) {
-			if (!Util.isEmpty(objeto.getTabela())) {
+		for (Objeto item : superficie.getObjetos()) {
+			if (!Util.isEmpty(item.getTabela())) {
 				try {
 					String[] array = { "0", "0" };
 					String suf = " (" + (++atual) + " / " + total + ")";
-					setText(getString("label.totalizando_id", objeto.getId()) + suf);
+					setText(getString("label.totalizando_id", item.getId()) + suf);
 					if (!Preferencias.isDesconectado()) {
 						Connection conn = ConexaoProvedor.getConnection(conexao);
-						String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, objeto.getPrefixoNomeTabela(),
-								objeto.getTabela(), null);
+						String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
+								item.getTabela(), null);
 						array = Persistencia.getTotalRegistros(conn, aposFROM);
 					}
-					objeto.setCorFonte(ObjetoPreferencia.getCorTotalAtual());
-					objeto.setTotalRegistros(Long.parseLong(array[1]));
+					item.setCorFonte(ObjetoPreferencia.getCorTotalAtual());
+					item.setTotalRegistros(Long.parseLong(array[1]));
 					if (exibirTotal) {
-						processarTotal(objeto, fm, novos);
+						processarTotal(item, fm, novos);
 					}
-					setText(getString("label.totalizado_id", objeto.getId()) + suf);
+					setText(getString("label.totalizado_id", item.getId()) + suf);
 					processado = true;
 					repaint();
 					sleepIntervaloComparacao();
@@ -1020,8 +1020,8 @@ class ThreadTotal extends ThreadComparacao {
 	private void processarFinal(boolean processado, List<Objeto> novos) {
 		if (processado) {
 			label.setText(getString("label.threadTotalAtual"));
-			for (Objeto objeto : novos) {
-				incluir(objeto);
+			for (Objeto item : novos) {
+				incluir(item);
 			}
 			restaurarMemento();
 			repaint();
@@ -1039,7 +1039,7 @@ class ThreadTotal extends ThreadComparacao {
 	}
 }
 
-class ThreadRecente extends ThreadComparacao {
+class ThreadRecente extends ThreadAbstrato {
 	ThreadRecente(ObjetoSuperficie superficie, MenuItem[] menuItens, Conexao conexao, Label label, int total,
 			FontMetrics fm) {
 		super(superficie, menuItens, conexao, label, total, fm);
@@ -1058,20 +1058,20 @@ class ThreadRecente extends ThreadComparacao {
 		setItensEnabled(false);
 		int atual = 0;
 		List<Objeto> novos = new ArrayList<>();
-		for (Objeto objeto : superficie.getObjetos()) {
-			if (!Util.isEmpty(objeto.getTabela())) {
+		for (Objeto item : superficie.getObjetos()) {
+			if (!Util.isEmpty(item.getTabela())) {
 				try {
 					String[] array = { "0", "0" };
 					String suf = " (" + (++atual) + " / " + total + ")";
-					setText(getString("label.comparando_id", objeto.getId()) + suf);
+					setText(getString("label.comparando_id", item.getId()) + suf);
 					if (!Preferencias.isDesconectado()) {
 						Connection conn = ConexaoProvedor.getConnection(conexao);
-						String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, objeto.getPrefixoNomeTabela(),
-								objeto.getTabela(), null);
+						String aposFROM = PersistenciaModelo.prefixarEsquema(conexao, item.getPrefixoNomeTabela(),
+								item.getTabela(), null);
 						array = Persistencia.getTotalRegistros(conn, aposFROM);
 					}
-					processarRecente(objeto, Integer.parseInt(array[1]), fm, novos);
-					setText(getString("label.comparado_id", objeto.getId()) + suf);
+					processarRecente(item, Integer.parseInt(array[1]), fm, novos);
+					setText(getString("label.comparado_id", item.getId()) + suf);
 					processado = true;
 					repaint();
 					sleepIntervaloComparacao();
@@ -1083,8 +1083,8 @@ class ThreadRecente extends ThreadComparacao {
 		}
 		if (processado) {
 			label.setText(getString("label.threadCompRecente"));
-			for (Objeto objeto : novos) {
-				incluir(objeto);
+			for (Objeto item : novos) {
+				incluir(item);
 			}
 			restaurarMemento();
 			repaint();
