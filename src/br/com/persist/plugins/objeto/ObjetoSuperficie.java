@@ -1020,7 +1020,7 @@ class ThreadTotal extends ThreadAbstrato {
 
 	private void processarTotal(Objeto objeto, FontMetrics fm) throws AssistenciaException {
 		objeto.larguraId = fm.stringWidth(objeto.getId());
-		Objeto info = new Objeto(0, 0, "soma");
+		Objeto info = new Objeto(0, 0, "tasks");
 		info.setCorFonte(ObjetoPreferencia.getCorTotalAtual());
 		info.setDeslocamentoXId(objeto.getDeslocamentoXId());
 		info.setDeslocamentoYId(objeto.getDeslocamentoYId());
