@@ -361,7 +361,7 @@ public class InternalContainer extends Panel
 			if (string != null) {
 				if (string.endsWith("''") || string.endsWith("()")) {
 					setCaretPosition(string.length() - 1);
-				} else if (string.endsWith("('')")) {
+				} else if (string.endsWith("('')") || string.endsWith("'%%'")) {
 					setCaretPosition(string.length() - 2);
 				}
 			}
