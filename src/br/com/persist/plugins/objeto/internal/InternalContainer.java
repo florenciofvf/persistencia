@@ -1218,10 +1218,15 @@ public class InternalContainer extends Panel
 		private class ButtonComplemento extends ButtonPopup {
 			private Action copiarNomeTabAcao = acaoMenu("label.copiar_nome_tabela");
 			private Action concatAndAcao = acaoMenu("label.baixar_concatenado_and");
+			private Action guardarConteudoAcao = acaoMenu("label.guardar_conteudo");
+			private Action retornoConteudoAcao = acaoMenu("label.retorno_conteudo");
 			private Action concatOrAcao = acaoMenu("label.baixar_concatenado_or");
+			private Action conteudoCaixaBaixaAcao = acaoMenu("label.caixa_baixa");
+			private Action conteudoCaixaAltaAcao = acaoMenu("label.caixa_alta");
 			private Action copiarAcao = acaoMenu("label.copiar_complemento");
 			private Action normalAcao = acaoMenu("label.baixar_normal");
 			private static final long serialVersionUID = 1L;
+			private String conteudo;
 
 			private ButtonComplemento() {
 				super("label.complemento", Icones.BAIXAR2);
@@ -1230,11 +1235,37 @@ public class InternalContainer extends Panel
 				addMenuItem(concatOrAcao);
 				addMenuItem(true, copiarAcao);
 				addMenuItem(true, copiarNomeTabAcao);
+				addMenuItem(true, guardarConteudoAcao);
+				addMenuItem(retornoConteudoAcao);
+				addMenuItem(conteudoCaixaAltaAcao);
+				addMenuItem(conteudoCaixaBaixaAcao);
 				copiarNomeTabAcao.setActionListener(e -> copiarNomeTabela());
 				copiarAcao.setActionListener(e -> copiarComplemento());
 				concatAndAcao.setActionListener(e -> processar(1));
 				concatOrAcao.setActionListener(e -> processar(2));
 				normalAcao.setActionListener(e -> processar(0));
+				guardarConteudoAcao.setActionListener(e -> guardarConteudo());
+				retornoConteudoAcao.setActionListener(e -> retornoConteudo());
+				conteudoCaixaAltaAcao.setActionListener(e -> conteudoCaixa(true));
+				conteudoCaixaBaixaAcao.setActionListener(e -> conteudoCaixa(false));
+			}
+
+			private void guardarConteudo() {
+				conteudo = txtComplemento.getText();
+			}
+
+			private void retornoConteudo() {
+				txtComplemento.setText(conteudo);
+			}
+
+			private void conteudoCaixa(boolean alta) {
+				if (conteudo != null) {
+					if (alta) {
+						txtComplemento.setText(conteudo.toUpperCase());
+					} else {
+						txtComplemento.setText(conteudo.toLowerCase());
+					}
+				}
 			}
 
 			private void complemento(Objeto objeto) {
