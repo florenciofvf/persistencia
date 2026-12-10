@@ -105,4 +105,30 @@ public class CommandUtilTest {
 		util.processar(builder.toString());
 	}
 
+	@Test
+	public void enumSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classeEnumMes} string={reflexao.Mes}");
+		builder.append("<cmdEnum getID={classeEnumMes} putID={objetoEnum} string={FEVEREIRO}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void enumSucessoSemNome() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classeEnumMes} string={reflexao.Mes}");
+		builder.append("<cmdEnum getID={classeEnumMes} putID={objetoEnum}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void enumFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classeEnumMes} string={java.lang.String}");
+		builder.append("<cmdEnum getID={classeEnumMes} putID={objetoEnum} string={FEVEREIRO}");
+		util.processar(builder.toString());
+	}
 }

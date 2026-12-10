@@ -79,6 +79,7 @@ class MapaComando {
 		putCommand(new ParseLongCommand());
 		putCommand(new ForNameCommand());
 		putCommand(new LogMapaCommand());
+		putCommand(new EnumCommand());
 		putCommand(new LogCommand());
 	}
 
@@ -259,6 +260,38 @@ class NewInstanceCommand extends Command {
 		try {
 			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
 			mapa.put(putIDAtt(), klass.newInstance());
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class EnumCommand extends Command {
+	public EnumCommand() {
+		super("Enum");
+	}
+
+	@Override
+	Command clonar() {
+		return new EnumCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
+			String nome = getStringAtt();
+			Object valor = null;
+			if (nome != null) {
+				Object[] array = klass.getEnumConstants();
+				for (Object item : array) {
+					if (nome.equals(item.toString())) {
+						valor = item;
+					}
+				}
+			}
+			mapa.put(putIDAtt(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
