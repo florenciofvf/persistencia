@@ -112,7 +112,7 @@ abstract class Command {
 
 	abstract boolean processar(Map<String, Object> mapa);
 
-	String getValor(String atributo) {
+	String getValorAtt(String atributo) {
 		String procurado = atributo + "={";
 		int pos = string.indexOf(procurado);
 		if (pos == -1) {
@@ -127,12 +127,16 @@ abstract class Command {
 		return string.substring(pos, pos2);
 	}
 
-	String getID() {
-		return getValor("getID");
+	String getStringAtt() {
+		return getValorAtt("string");
 	}
 
-	String putID() {
-		return getValor("putID");
+	String getIDAtt() {
+		return getValorAtt("getID");
+	}
+
+	String putIDAtt() {
+		return getValorAtt("putID");
 	}
 }
 
@@ -182,12 +186,11 @@ class ParseDateCommand extends Command {
 
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		String formato = getValor("formato");
-		String string = getValor("string");
+		String formato = getValorAtt("formato");
 		try {
 			DateFormat format = new SimpleDateFormat(formato);
-			Object valor = format.parse(string);
-			mapa.put(putID(), valor);
+			Object valor = format.parse(getStringAtt());
+			mapa.put(putIDAtt(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -207,10 +210,9 @@ class ParseLongCommand extends Command {
 
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		String string = getValor("string");
 		try {
-			Long valor = Long.parseLong(string);
-			mapa.put(putID(), valor);
+			Long valor = Long.parseLong(getStringAtt());
+			mapa.put(putIDAtt(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
