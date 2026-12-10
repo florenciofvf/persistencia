@@ -10,6 +10,7 @@ public class Pessoa {
 
 	public Pessoa(String nome) {
 		this.nome = nome;
+		System.out.println("Pessoa(" + nome + ")");
 	}
 
 	public Pessoa() {

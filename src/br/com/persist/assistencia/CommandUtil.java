@@ -1,5 +1,6 @@
 package br.com.persist.assistencia;
 
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -75,6 +76,7 @@ class MapaComando {
 	Map<String, Command> mapa = new HashMap<>();
 
 	MapaComando() {
+		putCommand(new ConstructorCommand());
 		putCommand(new NewInstanceCommand());
 		putCommand(new ParseDoubleCommand());
 		putCommand(new InvokeCommand(false));
@@ -397,6 +399,61 @@ class InvokeCommand extends Command {
 		if (setNull) {
 			return resposta;
 		}
+		for (int i = 0; i < argumentos.size(); i++) {
+			resposta[i] = argumentos.get(i);
+		}
+		return resposta;
+	}
+}
+
+class ConstructorCommand extends Command {
+	public ConstructorCommand() {
+		super("Constructor");
+	}
+
+	@Override
+	Command clonar() {
+		return new ConstructorCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
+
+			String[] args = getValorAtt("argumentos").split(",");
+			List<Object> argumentos = getArgumentos(mapa, args);
+
+			Constructor<?> constructor = klass.getConstructor(tipoParametros(argumentos));
+			Object valor = constructor.newInstance(valorParametros(argumentos));
+			mapa.put(putIDAtt(), valor);
+
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+
+	List<Object> getArgumentos(Map<String, Object> mapa, String[] args) {
+		List<Object> resposta = new ArrayList<>();
+		for (String item : args) {
+			item = item.trim();
+			Object arg = mapa.get(item);
+			resposta.add(arg);
+		}
+		return resposta;
+	}
+
+	private Class<?>[] tipoParametros(List<Object> argumentos) {
+		Class<?>[] resposta = new Class<?>[argumentos.size()];
+		for (int i = 0; i < argumentos.size(); i++) {
+			resposta[i] = argumentos.get(i).getClass();
+		}
+		return resposta;
+	}
+
+	private Object[] valorParametros(List<Object> argumentos) {
+		Object[] resposta = new Object[argumentos.size()];
 		for (int i = 0; i < argumentos.size(); i++) {
 			resposta[i] = argumentos.get(i);
 		}

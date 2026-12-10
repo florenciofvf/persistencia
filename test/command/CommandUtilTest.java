@@ -175,7 +175,8 @@ public class CommandUtilTest {
 		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
 		builder.append("<cmdParseDate putID={dataAgend} formato={dd/MM/yyyy} string={04/01/2027}");
 		builder.append("<cmdParseDouble putID={valorDouble} string={10.12}");
-		builder.append("<cmdInvoke objeto={objetoPessoa} metodo={agendamentoValor} argumentos={dataAgend, valorDouble}");
+		builder.append(
+				"<cmdInvoke objeto={objetoPessoa} metodo={agendamentoValor} argumentos={dataAgend, valorDouble}");
 		util.processar(builder.toString());
 	}
 
@@ -200,4 +201,24 @@ public class CommandUtilTest {
 		builder.append("<cmdInvoke objeto={objetoPessoa} metodo={setAgendamentoX} argumentos={dataAgend}");
 		util.processar(builder.toString());
 	}
+
+	@Test
+	public void constructorPessoa() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdParseString putID={nomePessoa} string={Nome Teste}");
+		builder.append("<cmdConstructor getID={classePessoa} argumentos={nomePessoa}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void constructorPessoaFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdConstructor getID={classePessoa} argumentos={nomePessoa}");
+		util.processar(builder.toString());
+	}
+
 }
