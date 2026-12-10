@@ -76,11 +76,14 @@ class MapaComando {
 
 	MapaComando() {
 		putCommand(new NewInstanceCommand());
+		putCommand(new ParseDoubleCommand());
+		putCommand(new InvokeCommand(false));
+		putCommand(new ParseStringCommand());
+		putCommand(new InvokeCommand(true));
 		putCommand(new ParseDateCommand());
 		putCommand(new ParseLongCommand());
 		putCommand(new ForNameCommand());
 		putCommand(new LogMapaCommand());
-		putCommand(new InvokeCommand());
 		putCommand(new EnumCommand());
 		putCommand(new LogCommand());
 	}
@@ -216,7 +219,46 @@ class ParseLongCommand extends Command {
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Long valor = Long.parseLong(getStringAtt());
+			Long valor = Long.valueOf(getStringAtt());
+			mapa.put(putIDAtt(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ParseStringCommand extends Command {
+	public ParseStringCommand() {
+		super("ParseString");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseStringCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		mapa.put(putIDAtt(), getStringAtt());
+		return true;
+	}
+}
+
+class ParseDoubleCommand extends Command {
+	public ParseDoubleCommand() {
+		super("ParseDouble");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseDoubleCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Double valor = Double.valueOf(getStringAtt());
 			mapa.put(putIDAtt(), valor);
 			return true;
 		} catch (Exception ex) {
@@ -302,13 +344,16 @@ class EnumCommand extends Command {
 }
 
 class InvokeCommand extends Command {
-	public InvokeCommand() {
-		super("Invoke");
+	final boolean setNull;
+
+	public InvokeCommand(boolean setNull) {
+		super(setNull ? "InvokeNull" : "Invoke");
+		this.setNull = setNull;
 	}
 
 	@Override
 	Command clonar() {
-		return new InvokeCommand();
+		return new InvokeCommand(setNull);
 	}
 
 	@Override
@@ -349,6 +394,9 @@ class InvokeCommand extends Command {
 
 	private Object[] valorParametros(List<Object> argumentos) {
 		Object[] resposta = new Object[argumentos.size()];
+		if (setNull) {
+			return resposta;
+		}
 		for (int i = 0; i < argumentos.size(); i++) {
 			resposta[i] = argumentos.get(i);
 		}

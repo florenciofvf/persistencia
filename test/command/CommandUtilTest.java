@@ -57,6 +57,14 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void parseStringSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseString putID={valorString} string={Uma string}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void parseLongSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
@@ -69,6 +77,22 @@ public class CommandUtilTest {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
 		builder.append("<cmdParseLong putID={valorLong} string={1000X}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseDoubleSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseDouble putID={valorDouble} string={10.00}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseDoubleFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseDouble putID={valorDouble} string={10.00X}");
 		util.processar(builder.toString());
 	}
 
@@ -140,6 +164,29 @@ public class CommandUtilTest {
 		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
 		builder.append("<cmdParseDate putID={dataAgend} formato={dd/MM/yyyy} string={25/02/1978}");
 		builder.append("<cmdInvoke objeto={objetoPessoa} metodo={setAgendamento} argumentos={dataAgend}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void invokeAgendamentoAndValor() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
+		builder.append("<cmdParseDate putID={dataAgend} formato={dd/MM/yyyy} string={04/01/2027}");
+		builder.append("<cmdParseDouble putID={valorDouble} string={10.12}");
+		builder.append("<cmdInvoke objeto={objetoPessoa} metodo={agendamentoValor} argumentos={dataAgend, valorDouble}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void invokeNullAgendamento() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
+		builder.append("<cmdParseDate putID={dataAgend} formato={dd/MM/yyyy} string={25/02/1978}");
+		builder.append("<cmdInvokeNull objeto={objetoPessoa} metodo={setAgendamento} argumentos={dataAgend}");
 		util.processar(builder.toString());
 	}
 

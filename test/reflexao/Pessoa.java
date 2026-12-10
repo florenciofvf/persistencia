@@ -46,6 +46,12 @@ public class Pessoa {
 		System.out.println("Valor:" + this.valor);
 	}
 
+	public void agendamentoValor(Date date, Double valor) {
+		System.out.println("Agendamento e Valor");
+		setAgendamento(date);
+		setValor(valor);
+	}
+
 	@Override
 	public String toString() {
 		return nome + " tira férias em " + mesParaFerias;
