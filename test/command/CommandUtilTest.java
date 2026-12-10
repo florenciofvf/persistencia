@@ -71,4 +71,38 @@ public class CommandUtilTest {
 		builder.append("<cmdParseLong putID={valorLong} string={1000X}");
 		util.processar(builder.toString());
 	}
+
+	@Test
+	public void forNameSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classeString} string={java.lang.String}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void forNameFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classeString} string={java.lang.StringX}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void newInstanceSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classeString} string={java.lang.String}");
+		builder.append("<cmdNewInstance getID={classeString} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void newInstanceFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdNewInstance getID={classeString} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
 }

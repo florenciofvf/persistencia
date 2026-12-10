@@ -74,10 +74,12 @@ class MapaComando {
 	Map<String, Command> mapa = new HashMap<>();
 
 	MapaComando() {
-		putCommand(new LogCommand());
-		putCommand(new LogMapaCommand());
+		putCommand(new NewInstanceCommand());
 		putCommand(new ParseDateCommand());
 		putCommand(new ParseLongCommand());
+		putCommand(new ForNameCommand());
+		putCommand(new LogMapaCommand());
+		putCommand(new LogCommand());
 	}
 
 	Command getCloneCommand(String string) {
@@ -213,6 +215,50 @@ class ParseLongCommand extends Command {
 		try {
 			Long valor = Long.parseLong(getStringAtt());
 			mapa.put(putIDAtt(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ForNameCommand extends Command {
+	public ForNameCommand() {
+		super("ForName");
+	}
+
+	@Override
+	Command clonar() {
+		return new ForNameCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Class<?> valor = Class.forName(getStringAtt());
+			mapa.put(putIDAtt(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class NewInstanceCommand extends Command {
+	public NewInstanceCommand() {
+		super("NewInstance");
+	}
+
+	@Override
+	Command clonar() {
+		return new NewInstanceCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
+			mapa.put(putIDAtt(), klass.newInstance());
 			return true;
 		} catch (Exception ex) {
 			return false;
