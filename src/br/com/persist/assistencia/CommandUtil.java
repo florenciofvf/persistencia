@@ -1,5 +1,6 @@
 package br.com.persist.assistencia;
 
+import java.lang.reflect.Method;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -79,6 +80,7 @@ class MapaComando {
 		putCommand(new ParseLongCommand());
 		putCommand(new ForNameCommand());
 		putCommand(new LogMapaCommand());
+		putCommand(new InvokeCommand());
 		putCommand(new EnumCommand());
 		putCommand(new LogCommand());
 	}
@@ -296,5 +298,60 @@ class EnumCommand extends Command {
 		} catch (Exception ex) {
 			return false;
 		}
+	}
+}
+
+class InvokeCommand extends Command {
+	public InvokeCommand() {
+		super("Invoke");
+	}
+
+	@Override
+	Command clonar() {
+		return new InvokeCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Object objeto = mapa.get(getValorAtt("objeto"));
+			String metodo = getValorAtt("metodo");
+
+			String[] args = getValorAtt("argumentos").split(",");
+			List<Object> argumentos = getArgumentos(mapa, args);
+
+			Method method = objeto.getClass().getMethod(metodo, tipoParametros(argumentos));
+			method.invoke(objeto, valorParametros(argumentos));
+
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+
+	List<Object> getArgumentos(Map<String, Object> mapa, String[] args) {
+		List<Object> resposta = new ArrayList<>();
+		for (String item : args) {
+			item = item.trim();
+			Object arg = mapa.get(item);
+			resposta.add(arg);
+		}
+		return resposta;
+	}
+
+	private Class<?>[] tipoParametros(List<Object> argumentos) {
+		Class<?>[] resposta = new Class<?>[argumentos.size()];
+		for (int i = 0; i < argumentos.size(); i++) {
+			resposta[i] = argumentos.get(i).getClass();
+		}
+		return resposta;
+	}
+
+	private Object[] valorParametros(List<Object> argumentos) {
+		Object[] resposta = new Object[argumentos.size()];
+		for (int i = 0; i < argumentos.size(); i++) {
+			resposta[i] = argumentos.get(i);
+		}
+		return resposta;
 	}
 }

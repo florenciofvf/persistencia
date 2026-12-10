@@ -12,6 +12,10 @@ public class Pessoa {
 		this.nome = nome;
 	}
 
+	public Pessoa() {
+		this(null);
+	}
+
 	public String getNome() {
 		return nome;
 	}
