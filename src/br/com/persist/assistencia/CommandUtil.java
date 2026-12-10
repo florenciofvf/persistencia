@@ -11,6 +11,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import br.com.persist.assistencia.CommandUtil.Manager;
+
 public class CommandUtil {
 	private final Map<String, Object> mapa;
 	private final List<Command> comandos;
@@ -41,6 +43,24 @@ public class CommandUtil {
 	public void put(Manager manager) {
 		if (manager != null) {
 			mapa.put("manager", manager);
+		}
+	}
+
+	public static class Manager {
+		Object find(Class<?> klass, Object chave) {
+			return null;
+		}
+
+		void persist(Object object) {
+			//
+		}
+
+		Object merge(Object object) {
+			return null;
+		}
+
+		void remove(Object object) {
+			//
 		}
 	}
 }
@@ -77,24 +97,6 @@ class TokenString {
 			stringComando = tokenString.proximo();
 		}
 		return resposta;
-	}
-}
-
-class Manager {
-	Object find(Class<?> klass, Object chave) {
-		return null;
-	}
-
-	void persist(Object object) {
-		//
-	}
-
-	Object merge(Object object) {
-		return null;
-	}
-
-	void remove(Object object) {
-		//
 	}
 }
 

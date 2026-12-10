@@ -154,6 +154,75 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void findSucesso() {
+		CommandUtil util = new CommandUtil();
+		util.put(new CommandUtil.Manager());
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdFind getID={classePessoa} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void persistSucesso() {
+		CommandUtil util = new CommandUtil();
+		util.put(new CommandUtil.Manager());
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdPersist getID={classePessoa} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void removeSucesso() {
+		CommandUtil util = new CommandUtil();
+		util.put(new CommandUtil.Manager());
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdRemove getID={classePessoa} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void mergeSucesso() {
+		CommandUtil util = new CommandUtil();
+		util.put(new CommandUtil.Manager());
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdMerge getID={classePessoa} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void findFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdFind ");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void persistFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdPersist ");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void removeFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdRemove ");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void mergeFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdMerge ");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void newInstanceFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
