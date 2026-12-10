@@ -1,5 +1,7 @@
 package br.com.persist.assistencia;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -73,7 +75,8 @@ class MapaComando {
 
 	MapaComando() {
 		putCommand(new LogCommand());
-		putCommand(new Log2Command());
+		putCommand(new LogMapaCommand());
+		putCommand(new ParseDateCommand());
 	}
 
 	Command getCloneCommand(String string) {
@@ -107,6 +110,25 @@ abstract class Command {
 	abstract Command clonar();
 
 	abstract boolean processar(Map<String, Object> mapa);
+
+	String getValor(String atributo) {
+		String procurado = atributo + "={";
+		int pos = string.indexOf(procurado);
+		if (pos == -1) {
+			return null;
+		}
+		int indice = pos + procurado.length();
+		pos += procurado.length();
+		int pos2 = string.indexOf("}", indice);
+		if (pos2 == -1) {
+			return null;
+		}
+		return string.substring(pos, pos2);
+	}
+
+	String getID() {
+		return getValor("id");
+	}
 }
 
 class LogCommand extends Command {
@@ -126,19 +148,44 @@ class LogCommand extends Command {
 	}
 }
 
-class Log2Command extends Command {
-	public Log2Command() {
-		super("Log2");
+class LogMapaCommand extends Command {
+	public LogMapaCommand() {
+		super("LogMapa");
 	}
 
 	@Override
 	Command clonar() {
-		return new Log2Command();
+		return new LogMapaCommand();
 	}
 
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		System.out.println(chave + ":" + string);
-		return false;
+		System.out.println(chave + ":" + mapa);
+		return true;
+	}
+}
+
+class ParseDateCommand extends Command {
+	public ParseDateCommand() {
+		super("ParseDate");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseDateCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		String formato = getValor("formato");
+		String data = getValor("data");
+		try {
+			DateFormat format = new SimpleDateFormat(formato);
+			Object valor = format.parse(data);
+			mapa.put(getID(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
 	}
 }
