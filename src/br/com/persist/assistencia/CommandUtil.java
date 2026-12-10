@@ -41,9 +41,7 @@ public class CommandUtil {
 	}
 
 	public void put(Manager manager) {
-		if (manager != null) {
-			mapa.put("manager", manager);
-		}
+		mapa.put("manager", manager);
 	}
 
 	public static class Manager {
