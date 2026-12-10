@@ -37,6 +37,12 @@ public class CommandUtil {
 			}
 		}
 	}
+
+	public void put(Manager manager) {
+		if (manager != null) {
+			mapa.put("manager", manager);
+		}
+	}
 }
 
 class TokenString {
@@ -74,6 +80,24 @@ class TokenString {
 	}
 }
 
+class Manager {
+	Object find(Class<?> klass, Object chave) {
+		return null;
+	}
+
+	void persist(Object object) {
+		//
+	}
+
+	Object merge(Object object) {
+		return null;
+	}
+
+	void remove(Object object) {
+		//
+	}
+}
+
 class MapaComando {
 	Map<String, Command> mapa = new HashMap<>();
 
@@ -90,6 +114,10 @@ class MapaComando {
 		putCommand(new ParseLongCommand());
 		putCommand(new ForNameCommand());
 		putCommand(new LogMapaCommand());
+		putCommand(new PersistCommand());
+		putCommand(new RemoveCommand());
+		putCommand(new MergeCommand());
+		putCommand(new FindCommand());
 		putCommand(new EnumCommand());
 		putCommand(new LogCommand());
 	}
@@ -115,6 +143,8 @@ class MapaComando {
 }
 
 abstract class Command {
+	String manager = "manager";
+	String objetoA = "objeto";
 	final String chave;
 	String string;
 
@@ -361,6 +391,99 @@ class NewInstanceCommand extends Command {
 	}
 }
 
+class FindCommand extends Command {
+	public FindCommand() {
+		super("Find");
+	}
+
+	@Override
+	Command clonar() {
+		return new FindCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
+			Object key = mapa.get(getValorAtt("primaryKey"));
+			Manager m = (Manager) mapa.get(manager);
+			mapa.put(putIDAtt(), m.find(klass, key));
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class PersistCommand extends Command {
+	public PersistCommand() {
+		super("Persist");
+	}
+
+	@Override
+	Command clonar() {
+		return new PersistCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Object objeto = mapa.get(getValorAtt(objetoA));
+			Manager m = (Manager) mapa.get(manager);
+			m.persist(objeto);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class MergeCommand extends Command {
+	public MergeCommand() {
+		super("Merge");
+	}
+
+	@Override
+	Command clonar() {
+		return new MergeCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Object objeto = mapa.get(getValorAtt(objetoA));
+			Manager m = (Manager) mapa.get(manager);
+			m.merge(objeto);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class RemoveCommand extends Command {
+	public RemoveCommand() {
+		super("Remove");
+	}
+
+	@Override
+	Command clonar() {
+		return new RemoveCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Object objeto = mapa.get(getValorAtt(objetoA));
+			Manager m = (Manager) mapa.get(manager);
+			m.remove(objeto);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
 class EnumCommand extends Command {
 	public EnumCommand() {
 		super("Enum");
@@ -409,7 +532,7 @@ class InvokeCommand extends Command {
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Object objeto = mapa.get(getValorAtt("objeto"));
+			Object objeto = mapa.get(getValorAtt(objetoA));
 			String metodo = getValorAtt("metodo");
 
 			String[] args = getValorAtt("argumentos").split(",");
