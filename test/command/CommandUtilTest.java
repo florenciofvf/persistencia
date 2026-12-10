@@ -97,6 +97,38 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void parseBigDecimalSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseBigDecimal putID={valorBD} string={10.00}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseBigDecimalFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseBigDecimal putID={valorBD} string={10.00X}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseBigIntegerSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseBigInteger putID={valorBI} string={1000}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseBigIntegerFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseBigInteger putID={valorBI} string={1000X}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void forNameSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();

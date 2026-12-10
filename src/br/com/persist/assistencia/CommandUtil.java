@@ -2,6 +2,8 @@ package br.com.persist.assistencia;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -76,6 +78,8 @@ class MapaComando {
 	Map<String, Command> mapa = new HashMap<>();
 
 	MapaComando() {
+		putCommand(new ParseBigDecimalCommand());
+		putCommand(new ParseBigIntegerCommand());
 		putCommand(new ConstructorCommand());
 		putCommand(new NewInstanceCommand());
 		putCommand(new ParseDoubleCommand());
@@ -261,6 +265,50 @@ class ParseDoubleCommand extends Command {
 	boolean processar(Map<String, Object> mapa) {
 		try {
 			Double valor = Double.valueOf(getStringAtt());
+			mapa.put(putIDAtt(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ParseBigDecimalCommand extends Command {
+	public ParseBigDecimalCommand() {
+		super("ParseBigDecimal");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseBigDecimalCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			BigDecimal valor = new BigDecimal(getStringAtt());
+			mapa.put(putIDAtt(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ParseBigIntegerCommand extends Command {
+	public ParseBigIntegerCommand() {
+		super("ParseBigInteger");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseBigIntegerCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			BigInteger valor = new BigInteger(getStringAtt());
 			mapa.put(putIDAtt(), valor);
 			return true;
 		} catch (Exception ex) {
