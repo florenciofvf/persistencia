@@ -30,7 +30,7 @@ public class CommandUtilTest {
 	}
 
 	@Test
-	public void processarCommandLog() {
+	public void processarLog() {
 		CommandUtil util = new CommandUtil();
 		util.processar("<cmdLog command={log}");
 	}
@@ -51,8 +51,24 @@ public class CommandUtilTest {
 	public void parseDate() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseDate id={parseDate} formato={dd/MM/yyyy} data={10/12/2026}");
+		builder.append("<cmdParseDate putID={valorDate} formato={dd/MM/yyyy} string={10/12/2026}");
 		builder.append("<cmdLogMapa ");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseLongSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseLong putID={valorLong} string={1000}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseLongFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseLong putID={valorLong} string={1000X}");
 		util.processar(builder.toString());
 	}
 }

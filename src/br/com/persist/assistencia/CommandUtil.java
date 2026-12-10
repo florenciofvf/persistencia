@@ -77,6 +77,7 @@ class MapaComando {
 		putCommand(new LogCommand());
 		putCommand(new LogMapaCommand());
 		putCommand(new ParseDateCommand());
+		putCommand(new ParseLongCommand());
 	}
 
 	Command getCloneCommand(String string) {
@@ -127,7 +128,11 @@ abstract class Command {
 	}
 
 	String getID() {
-		return getValor("id");
+		return getValor("getID");
+	}
+
+	String putID() {
+		return getValor("putID");
 	}
 }
 
@@ -178,11 +183,34 @@ class ParseDateCommand extends Command {
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		String formato = getValor("formato");
-		String data = getValor("data");
+		String string = getValor("string");
 		try {
 			DateFormat format = new SimpleDateFormat(formato);
-			Object valor = format.parse(data);
-			mapa.put(getID(), valor);
+			Object valor = format.parse(string);
+			mapa.put(putID(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ParseLongCommand extends Command {
+	public ParseLongCommand() {
+		super("ParseLong");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseLongCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		String string = getValor("string");
+		try {
+			Long valor = Long.parseLong(string);
+			mapa.put(putID(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
