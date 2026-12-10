@@ -109,9 +109,11 @@ class MapaComando {
 		putCommand(new ParseDoubleCommand());
 		putCommand(new InvokeCommand(false));
 		putCommand(new ParseStringCommand());
+		putCommand(new LogAtributoCommand());
 		putCommand(new InvokeCommand(true));
 		putCommand(new ParseDateCommand());
 		putCommand(new ParseLongCommand());
+		putCommand(new LogObjetoCommand());
 		putCommand(new ForNameCommand());
 		putCommand(new LogMapaCommand());
 		putCommand(new PersistCommand());
@@ -182,6 +184,11 @@ abstract class Command {
 	String putIDAtt() {
 		return getValorAtt("putID");
 	}
+
+	@Override
+	public String toString() {
+		return chave + ": " + string;
+	}
 }
 
 class LogCommand extends Command {
@@ -214,6 +221,42 @@ class LogMapaCommand extends Command {
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		System.out.println(chave + ":" + mapa);
+		return true;
+	}
+}
+
+class LogObjetoCommand extends Command {
+	public LogObjetoCommand() {
+		super("LogObjeto");
+	}
+
+	@Override
+	Command clonar() {
+		return new LogObjetoCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		Object objeto = mapa.get(getValorAtt(objetoA));
+		System.out.println(chave + ":" + objeto);
+		return true;
+	}
+}
+
+class LogAtributoCommand extends Command {
+	public LogAtributoCommand() {
+		super("LogAtributo");
+	}
+
+	@Override
+	Command clonar() {
+		return new LogAtributoCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		Object valor = mapa.get(getStringAtt());
+		System.out.println(chave + ":" + valor);
 		return true;
 	}
 }

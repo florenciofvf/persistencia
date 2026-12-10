@@ -322,4 +322,28 @@ public class CommandUtilTest {
 		util.processar(builder.toString());
 	}
 
+	@Test
+	public void vinculacaoTeste() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdForName putID={classeEscola} string={command.Escola}");
+		builder.append("<cmdForName putID={classeEndereco} string={command.Endereco}");
+
+		builder.append("<cmdNewInstance getID={classeEscola} putID={objetoEscola}");
+		builder.append("<cmdNewInstance getID={classeEndereco} putID={objetoEndereco}");
+
+		builder.append("<cmdInvoke objeto={objetoEscola} metodo={setEndereco} argumentos={objetoEndereco}");
+
+		builder.append("<cmdParseString putID={nome} string={Nome da Escola}");
+		builder.append("<cmdParseString putID={logr} string={Logradouro teste}");
+		builder.append("<cmdInvoke objeto={objetoEndereco} metodo={setLogradouro} argumentos={logr}");
+		builder.append("<cmdInvoke objeto={objetoEscola} metodo={setNome} argumentos={nome}");
+
+		builder.append("<cmdLogObjeto objeto={objetoEscola}");
+		builder.append("<cmdLogAtributo string={classeEscola}");
+		builder.append("<cmdLogMapa ");
+
+		util.processar(builder.toString());
+	}
+
 }
