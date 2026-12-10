@@ -6,13 +6,15 @@ import java.util.List;
 import java.util.Map;
 
 public class CommandUtil {
-	private static List<Command> comandos = new ArrayList<>();
-	private static Map<String, Object> mapa = new HashMap<>();
+	private final Map<String, Object> mapa;
+	private final List<Command> comandos;
 
-	private CommandUtil() {
+	public CommandUtil() {
+		comandos = new ArrayList<>();
+		mapa = new HashMap<>();
 	}
 
-	public static void processar(String string) {
+	public void processar(String string) {
 		List<String> listaStringComando = TokenString.getListaStringComando(string);
 		MapaComando mapaComando = new MapaComando();
 		for (String item : listaStringComando) {
@@ -29,7 +31,6 @@ public class CommandUtil {
 			}
 		}
 	}
-
 }
 
 class TokenString {
@@ -49,7 +50,7 @@ class TokenString {
 		if (pos == -1) {
 			return null;
 		}
-		indice += prefixo.length();
+		indice = pos + prefixo.length();
 		pos += prefixo.length();
 		int pos2 = string.indexOf(prefixo, indice);
 		return pos2 == -1 ? string.substring(pos) : string.substring(pos, pos2);
@@ -70,10 +71,12 @@ class TokenString {
 class MapaComando {
 	Map<String, Command> mapa = new HashMap<>();
 
+	MapaComando() {
+		putCommand(new LogCommand());
+		putCommand(new Log2Command());
+	}
+
 	Command getCloneCommand(String string) {
-		if (string == null) {
-			return null;
-		}
 		int pos = string.indexOf(" ");
 		if (pos == -1) {
 			return null;
@@ -87,12 +90,55 @@ class MapaComando {
 		clone.string = string.substring(pos);
 		return clone;
 	}
+
+	void putCommand(Command command) {
+		mapa.put(command.chave, command);
+	}
 }
 
 abstract class Command {
+	final String chave;
 	String string;
+
+	Command(String chave) {
+		this.chave = chave;
+	}
 
 	abstract Command clonar();
 
 	abstract boolean processar(Map<String, Object> mapa);
+}
+
+class LogCommand extends Command {
+	public LogCommand() {
+		super("Log");
+	}
+
+	@Override
+	Command clonar() {
+		return new LogCommand();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		System.out.println(chave + ":" + string);
+		return true;
+	}
+}
+
+class Log2Command extends Command {
+	public Log2Command() {
+		super("Log2");
+	}
+
+	@Override
+	Command clonar() {
+		return new Log2Command();
+	}
+
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		System.out.println(chave + ":" + string);
+		return false;
+	}
 }
