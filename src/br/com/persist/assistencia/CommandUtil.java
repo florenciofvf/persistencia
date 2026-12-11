@@ -104,6 +104,9 @@ class MapaComando {
 	MapaComando() {
 		putCommand(new ParseBigDecimalCommand());
 		putCommand(new ParseBigIntegerCommand());
+		putCommand(new ParseCharacterCommand());
+		putCommand(new ParseBooleanCommand());
+		putCommand(new ParseIntegerCommand());
 		putCommand(new ConstructorCommand());
 		putCommand(new NewInstanceCommand());
 		putCommand(new ParseDoubleCommand());
@@ -111,9 +114,11 @@ class MapaComando {
 		putCommand(new ParseStringCommand());
 		putCommand(new LogAtributoCommand());
 		putCommand(new InvokeCommand(true));
+		putCommand(new ParseShortCommand());
 		putCommand(new ParseDateCommand());
 		putCommand(new ParseLongCommand());
 		putCommand(new LogObjetoCommand());
+		putCommand(new ParseByteCommand());
 		putCommand(new ForNameCommand());
 		putCommand(new LogMapaCommand());
 		putCommand(new PersistCommand());
@@ -342,6 +347,49 @@ class ParseStringCommand extends Command {
 	}
 }
 
+class ParseCharacterCommand extends Command {
+	public ParseCharacterCommand() {
+		super("ParseCharacter");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseCharacterCommand();
+	}
+
+	/**
+	 * @param string putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		String string = attString();
+		Character character = string.charAt(0);
+		mapa.put(attPutID(), character);
+		return true;
+	}
+}
+
+class ParseBooleanCommand extends Command {
+	public ParseBooleanCommand() {
+		super("ParseBoolean");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseBooleanCommand();
+	}
+
+	/**
+	 * @param string putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		Boolean valor = Boolean.valueOf(attString());
+		mapa.put(attPutID(), valor);
+		return true;
+	}
+}
+
 class ParseDoubleCommand extends Command {
 	public ParseDoubleCommand() {
 		super("ParseDouble");
@@ -359,6 +407,81 @@ class ParseDoubleCommand extends Command {
 	boolean processar(Map<String, Object> mapa) {
 		try {
 			Double valor = Double.valueOf(attString());
+			mapa.put(attPutID(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ParseIntegerCommand extends Command {
+	public ParseIntegerCommand() {
+		super("ParseInteger");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseIntegerCommand();
+	}
+
+	/**
+	 * @param string putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Integer valor = Integer.valueOf(attString());
+			mapa.put(attPutID(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ParseShortCommand extends Command {
+	public ParseShortCommand() {
+		super("ParseShort");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseShortCommand();
+	}
+
+	/**
+	 * @param string putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Short valor = Short.valueOf(attString());
+			mapa.put(attPutID(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ParseByteCommand extends Command {
+	public ParseByteCommand() {
+		super("ParseByte");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseByteCommand();
+	}
+
+	/**
+	 * @param string putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Byte valor = Byte.valueOf(attString());
 			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {
