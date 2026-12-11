@@ -65,6 +65,22 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void parseCharacterSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseCharacter putID={valorString} string={U}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseBooleanSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseBoolean putID={valorString} string={true}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void parseLongSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
@@ -73,10 +89,58 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void parseIntegerSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseInteger putID={valorLong} string={1000}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseShortSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseShort putID={valorLong} string={1000}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseByteSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseByte putID={valorLong} string={100}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void parseLongFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
 		builder.append("<cmdParseLong putID={valorLong} string={1000X}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseShortFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseShort putID={valorLong} string={1000X}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseByteFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseByte putID={valorLong} string={100X}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseIntegerFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseInteger putID={valorLong} string={1000X}");
 		util.processar(builder.toString());
 	}
 

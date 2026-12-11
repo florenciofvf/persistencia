@@ -35,6 +35,7 @@ public class CommandUtil {
 		for (Command item : comandos) {
 			boolean processado = item.processar(mapa);
 			if (!processado) {
+				System.out.println("NAO_PROCESSADO=" + item.toString());
 				return;
 			}
 		}
