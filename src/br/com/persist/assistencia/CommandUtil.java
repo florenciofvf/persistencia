@@ -146,7 +146,6 @@ class MapaComando {
 
 abstract class Command {
 	String manager = "manager";
-	String objetoA = "objeto";
 	final String chave;
 	String string;
 
@@ -158,7 +157,7 @@ abstract class Command {
 
 	abstract boolean processar(Map<String, Object> mapa);
 
-	String getValorAtt(String atributo) {
+	String att(String atributo) {
 		String procurado = atributo + "={";
 		int pos = string.indexOf(procurado);
 		if (pos == -1) {
@@ -173,16 +172,20 @@ abstract class Command {
 		return string.substring(pos, pos2);
 	}
 
-	String getStringAtt() {
-		return getValorAtt("string");
+	String attObjeto() {
+		return att("objeto");
 	}
 
-	String getIDAtt() {
-		return getValorAtt("getID");
+	String attString() {
+		return att("string");
 	}
 
-	String putIDAtt() {
-		return getValorAtt("putID");
+	String attGetID() {
+		return att("getID");
+	}
+
+	String attPutID() {
+		return att("putID");
 	}
 
 	@Override
@@ -235,9 +238,12 @@ class LogObjetoCommand extends Command {
 		return new LogObjetoCommand();
 	}
 
+	/**
+	 * @param objeto
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		Object objeto = mapa.get(getValorAtt(objetoA));
+		Object objeto = mapa.get(attObjeto());
 		System.out.println(chave + ":" + objeto);
 		return true;
 	}
@@ -253,9 +259,12 @@ class LogAtributoCommand extends Command {
 		return new LogAtributoCommand();
 	}
 
+	/**
+	 * @param string
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		Object valor = mapa.get(getStringAtt());
+		Object valor = mapa.get(attString());
 		System.out.println(chave + ":" + valor);
 		return true;
 	}
@@ -271,13 +280,16 @@ class ParseDateCommand extends Command {
 		return new ParseDateCommand();
 	}
 
+	/**
+	 * @param formato string putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		String formato = getValorAtt("formato");
+		String formato = att("formato");
 		try {
 			DateFormat format = new SimpleDateFormat(formato);
-			Object valor = format.parse(getStringAtt());
-			mapa.put(putIDAtt(), valor);
+			Object valor = format.parse(attString());
+			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -295,11 +307,14 @@ class ParseLongCommand extends Command {
 		return new ParseLongCommand();
 	}
 
+	/**
+	 * @param string putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Long valor = Long.valueOf(getStringAtt());
-			mapa.put(putIDAtt(), valor);
+			Long valor = Long.valueOf(attString());
+			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -317,9 +332,12 @@ class ParseStringCommand extends Command {
 		return new ParseStringCommand();
 	}
 
+	/**
+	 * @param string putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		mapa.put(putIDAtt(), getStringAtt());
+		mapa.put(attPutID(), attString());
 		return true;
 	}
 }
@@ -334,11 +352,14 @@ class ParseDoubleCommand extends Command {
 		return new ParseDoubleCommand();
 	}
 
+	/**
+	 * @param string putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Double valor = Double.valueOf(getStringAtt());
-			mapa.put(putIDAtt(), valor);
+			Double valor = Double.valueOf(attString());
+			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -356,11 +377,14 @@ class ParseBigDecimalCommand extends Command {
 		return new ParseBigDecimalCommand();
 	}
 
+	/**
+	 * @param string putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			BigDecimal valor = new BigDecimal(getStringAtt());
-			mapa.put(putIDAtt(), valor);
+			BigDecimal valor = new BigDecimal(attString());
+			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -378,11 +402,14 @@ class ParseBigIntegerCommand extends Command {
 		return new ParseBigIntegerCommand();
 	}
 
+	/**
+	 * @param string putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			BigInteger valor = new BigInteger(getStringAtt());
-			mapa.put(putIDAtt(), valor);
+			BigInteger valor = new BigInteger(attString());
+			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -400,11 +427,14 @@ class ForNameCommand extends Command {
 		return new ForNameCommand();
 	}
 
+	/**
+	 * @param string putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Class<?> valor = Class.forName(getStringAtt());
-			mapa.put(putIDAtt(), valor);
+			Class<?> valor = Class.forName(attString());
+			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -422,11 +452,14 @@ class NewInstanceCommand extends Command {
 		return new NewInstanceCommand();
 	}
 
+	/**
+	 * @param getID putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
-			mapa.put(putIDAtt(), klass.newInstance());
+			Class<?> klass = (Class<?>) mapa.get(attGetID());
+			mapa.put(attPutID(), klass.newInstance());
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -444,13 +477,16 @@ class FindCommand extends Command {
 		return new FindCommand();
 	}
 
+	/**
+	 * @param getID primaryKey putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
-			Object key = mapa.get(getValorAtt("primaryKey"));
+			Class<?> klass = (Class<?>) mapa.get(attGetID());
+			Object key = mapa.get(att("primaryKey"));
 			Manager m = (Manager) mapa.get(manager);
-			mapa.put(putIDAtt(), m.find(klass, key));
+			mapa.put(attPutID(), m.find(klass, key));
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -468,10 +504,13 @@ class PersistCommand extends Command {
 		return new PersistCommand();
 	}
 
+	/**
+	 * @param objeto
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Object objeto = mapa.get(getValorAtt(objetoA));
+			Object objeto = mapa.get(attObjeto());
 			Manager m = (Manager) mapa.get(manager);
 			m.persist(objeto);
 			return true;
@@ -491,10 +530,13 @@ class MergeCommand extends Command {
 		return new MergeCommand();
 	}
 
+	/**
+	 * @param objeto
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Object objeto = mapa.get(getValorAtt(objetoA));
+			Object objeto = mapa.get(attObjeto());
 			Manager m = (Manager) mapa.get(manager);
 			m.merge(objeto);
 			return true;
@@ -514,10 +556,13 @@ class RemoveCommand extends Command {
 		return new RemoveCommand();
 	}
 
+	/**
+	 * @param objeto
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Object objeto = mapa.get(getValorAtt(objetoA));
+			Object objeto = mapa.get(attObjeto());
 			Manager m = (Manager) mapa.get(manager);
 			m.remove(objeto);
 			return true;
@@ -537,11 +582,14 @@ class EnumCommand extends Command {
 		return new EnumCommand();
 	}
 
+	/**
+	 * @param getID string putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
-			String nome = getStringAtt();
+			Class<?> klass = (Class<?>) mapa.get(attGetID());
+			String nome = attString();
 			Object valor = null;
 			if (nome != null) {
 				Object[] array = klass.getEnumConstants();
@@ -551,7 +599,7 @@ class EnumCommand extends Command {
 					}
 				}
 			}
-			mapa.put(putIDAtt(), valor);
+			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {
 			return false;
@@ -572,13 +620,16 @@ class InvokeCommand extends Command {
 		return new InvokeCommand(setNull);
 	}
 
+	/**
+	 * @param objeto metodo argumentos
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Object objeto = mapa.get(getValorAtt(objetoA));
-			String metodo = getValorAtt("metodo");
+			Object objeto = mapa.get(attObjeto());
+			String metodo = att("metodo");
 
-			String[] args = getValorAtt("argumentos").split(",");
+			String[] args = att("argumentos").split(",");
 			List<Object> argumentos = getArgumentos(mapa, args);
 
 			Method method = objeto.getClass().getMethod(metodo, tipoParametros(argumentos));
@@ -630,17 +681,20 @@ class ConstructorCommand extends Command {
 		return new ConstructorCommand();
 	}
 
+	/**
+	 * @param getID argumentos putID
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		try {
-			Class<?> klass = (Class<?>) mapa.get(getIDAtt());
+			Class<?> klass = (Class<?>) mapa.get(attGetID());
 
-			String[] args = getValorAtt("argumentos").split(",");
+			String[] args = att("argumentos").split(",");
 			List<Object> argumentos = getArgumentos(mapa, args);
 
 			Constructor<?> constructor = klass.getConstructor(tipoParametros(argumentos));
 			Object valor = constructor.newInstance(valorParametros(argumentos));
-			mapa.put(putIDAtt(), valor);
+			mapa.put(attPutID(), valor);
 
 			return true;
 		} catch (Exception ex) {
