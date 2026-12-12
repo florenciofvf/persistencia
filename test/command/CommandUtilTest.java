@@ -71,7 +71,7 @@ public class CommandUtilTest {
 	public void parseCharacterSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseCharacter string={U} putID={valorString}");
+		builder.append("<cmdParseCharacter string={U} putID={valorCharacter}");
 		util.processar(builder.toString());
 	}
 
@@ -79,7 +79,7 @@ public class CommandUtilTest {
 	public void parseBooleanSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseBoolean string={true} putID={valorString}");
+		builder.append("<cmdParseBoolean string={true} putID={valorBoolean}");
 		util.processar(builder.toString());
 	}
 
@@ -92,10 +92,26 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void parseLongFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseLong string={1000X} putID={valorLong}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void parseIntegerSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
 		builder.append("<cmdParseInteger string={1000} putID={valorInteger}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseIntegerFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseInteger string={1000X} putID={valorInteger}");
 		util.processar(builder.toString());
 	}
 
@@ -108,22 +124,6 @@ public class CommandUtilTest {
 	}
 
 	@Test
-	public void parseByteSucesso() {
-		CommandUtil util = new CommandUtil();
-		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseByte string={100} putID={valorByte}");
-		util.processar(builder.toString());
-	}
-
-	@Test
-	public void parseLongFalha() {
-		CommandUtil util = new CommandUtil();
-		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseLong string={1000X} putID={valorLong}");
-		util.processar(builder.toString());
-	}
-
-	@Test
 	public void parseShortFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
@@ -132,18 +132,18 @@ public class CommandUtilTest {
 	}
 
 	@Test
-	public void parseByteFalha() {
+	public void parseByteSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseByte string={100X} putID={valorByte}");
+		builder.append("<cmdParseByte string={100} putID={valorByte}");
 		util.processar(builder.toString());
 	}
 
 	@Test
-	public void parseIntegerFalha() {
+	public void parseByteFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseInteger string={1000X} putID={valorInteger}");
+		builder.append("<cmdParseByte string={100X} putID={valorByte}");
 		util.processar(builder.toString());
 	}
 
@@ -239,19 +239,19 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void findFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdFind ");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void find2Sucesso() {
 		CommandUtil util = new CommandUtil();
 		util.put(new CommandUtil.Manager());
 		StringBuilder builder = new StringBuilder();
 		builder.append("<cmdFind2 string={reflexao.Pessoa} putID={objeto}");
-		util.processar(builder.toString());
-	}
-
-	@Test
-	public void findFalha() {
-		CommandUtil util = new CommandUtil();
-		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdFind ");
 		util.processar(builder.toString());
 	}
 
@@ -437,5 +437,4 @@ public class CommandUtilTest {
 
 		util.processar(builder.toString());
 	}
-
 }
