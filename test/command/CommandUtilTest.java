@@ -5,6 +5,9 @@ import org.junit.Test;
 import br.com.persist.assistencia.CommandUtil;
 
 public class CommandUtilTest {
+	private static final String NEW_INSTANCE_CLASS_PESSOA = "<cmdNewInstance getID={classePessoa} putID={objetoPessoa}";
+	private static final String FOR_NAME_CLASS_PESSOA = "<cmdForName string={reflexao.Pessoa} putID={classePessoa}";
+
 	@Test
 	public void processarStringNull() {
 		CommandUtil util = new CommandUtil();
@@ -230,7 +233,7 @@ public class CommandUtilTest {
 		CommandUtil util = new CommandUtil();
 		util.put(new CommandUtil.Manager());
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
+		builder.append(FOR_NAME_CLASS_PESSOA);
 		builder.append("<cmdFind getID={classePessoa} putID={objeto}");
 		util.processar(builder.toString());
 	}
@@ -350,9 +353,9 @@ public class CommandUtilTest {
 	public void invokeAgendamento() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
-		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
-		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={25/02/1978} putID={dataAgend}");
+		builder.append(FOR_NAME_CLASS_PESSOA);
+		builder.append(NEW_INSTANCE_CLASS_PESSOA);
+		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={12/12/2026} putID={dataAgend}");
 		builder.append("<cmdInvoke objeto={objetoPessoa} metodo={setAgendamento} argumentos={dataAgend}");
 		util.processar(builder.toString());
 	}
@@ -361,8 +364,8 @@ public class CommandUtilTest {
 	public void invokeAgendamentoAndValor() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
-		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
+		builder.append(FOR_NAME_CLASS_PESSOA);
+		builder.append(NEW_INSTANCE_CLASS_PESSOA);
 		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={04/01/2027} putID={dataAgend}");
 		builder.append("<cmdParseDouble putID={valorDouble} string={10.12}");
 		builder.append(
@@ -374,8 +377,8 @@ public class CommandUtilTest {
 	public void invokeNullAgendamento() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
-		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
+		builder.append(FOR_NAME_CLASS_PESSOA);
+		builder.append(NEW_INSTANCE_CLASS_PESSOA);
 		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={25/02/1978} putID={dataAgend}");
 		builder.append("<cmdInvokeNull objeto={objetoPessoa} metodo={setAgendamento} argumentos={dataAgend}");
 		util.processar(builder.toString());
@@ -385,8 +388,8 @@ public class CommandUtilTest {
 	public void invokeAgendamentoFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
-		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
+		builder.append(FOR_NAME_CLASS_PESSOA);
+		builder.append(NEW_INSTANCE_CLASS_PESSOA);
 		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={25/02/1978} putID={dataAgend}");
 		builder.append("<cmdInvoke objeto={objetoPessoa} metodo={setAgendamentoX} argumentos={dataAgend}");
 		util.processar(builder.toString());
@@ -396,7 +399,7 @@ public class CommandUtilTest {
 	public void constructorPessoa() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
+		builder.append(FOR_NAME_CLASS_PESSOA);
 		builder.append("<cmdParseString string={Nome Teste} putID={nomePessoa}");
 		builder.append("<cmdConstructor getID={classePessoa} argumentos={nomePessoa}");
 		util.processar(builder.toString());
@@ -406,7 +409,7 @@ public class CommandUtilTest {
 	public void constructorPessoaFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
+		builder.append(FOR_NAME_CLASS_PESSOA);
 		builder.append("<cmdConstructor getID={classePessoa} argumentos={nomePessoa}");
 		util.processar(builder.toString());
 	}
