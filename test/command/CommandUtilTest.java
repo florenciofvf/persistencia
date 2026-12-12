@@ -228,6 +228,31 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void find2Sucesso() {
+		CommandUtil util = new CommandUtil();
+		util.put(new CommandUtil.Manager());
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdFind2 string={reflexao.Pessoa} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void find2Falha1() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdFind2 string={reflexao.PessoaX} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void find2Falha2() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdFind2 string={reflexao.Pessoa} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void persistSucesso() {
 		CommandUtil util = new CommandUtil();
 		util.put(new CommandUtil.Manager());

@@ -125,6 +125,7 @@ class MapaComando {
 		putCommand(new PersistCommand());
 		putCommand(new RemoveCommand());
 		putCommand(new MergeCommand());
+		putCommand(new Find2Command());
 		putCommand(new FindCommand());
 		putCommand(new EnumCommand());
 		putCommand(new LogCommand());
@@ -194,6 +195,10 @@ abstract class Command {
 		return att("putID");
 	}
 
+	void log(String string) {
+		System.out.println(string);
+	}
+
 	@Override
 	public String toString() {
 		return chave + ": " + string;
@@ -227,6 +232,9 @@ class LogMapaCommand extends Command {
 		return new LogMapaCommand();
 	}
 
+	/**
+	 * @param
+	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		System.out.println(chave + ":" + mapa);
@@ -608,6 +616,38 @@ class FindCommand extends Command {
 	boolean processar(Map<String, Object> mapa) {
 		try {
 			Class<?> klass = (Class<?>) mapa.get(attGetID());
+			Object key = mapa.get(att("primaryKey"));
+			Manager m = (Manager) mapa.get(manager);
+			mapa.put(attPutID(), m.find(klass, key));
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class Find2Command extends Command {
+	public Find2Command() {
+		super("Find2");
+	}
+
+	@Override
+	Command clonar() {
+		return new Find2Command();
+	}
+
+	/**
+	 * @param string primaryKey putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		Class<?> klass = null;
+		try {
+			klass = Class.forName(attString());
+		} catch (Exception ex) {
+			return false;
+		}
+		try {
 			Object key = mapa.get(att("primaryKey"));
 			Manager m = (Manager) mapa.get(manager);
 			mapa.put(attPutID(), m.find(klass, key));
