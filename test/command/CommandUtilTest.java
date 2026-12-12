@@ -51,7 +51,7 @@ public class CommandUtilTest {
 	public void parseDate() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseDate putID={valorDate} formato={dd/MM/yyyy} string={10/12/2026}");
+		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={10/12/2026} putID={valorDate}");
 		builder.append("<cmdLogMapa ");
 		util.processar(builder.toString());
 	}
@@ -60,7 +60,7 @@ public class CommandUtilTest {
 	public void parseStringSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseString putID={valorString} string={Uma string}");
+		builder.append("<cmdParseString string={Uma string} putID={valorString}");
 		util.processar(builder.toString());
 	}
 
@@ -68,7 +68,7 @@ public class CommandUtilTest {
 	public void parseCharacterSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseCharacter putID={valorString} string={U}");
+		builder.append("<cmdParseCharacter string={U} putID={valorString}");
 		util.processar(builder.toString());
 	}
 
@@ -76,7 +76,7 @@ public class CommandUtilTest {
 	public void parseBooleanSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseBoolean putID={valorString} string={true}");
+		builder.append("<cmdParseBoolean string={true} putID={valorString}");
 		util.processar(builder.toString());
 	}
 
@@ -84,7 +84,7 @@ public class CommandUtilTest {
 	public void parseLongSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseLong putID={valorLong} string={1000}");
+		builder.append("<cmdParseLong string={1000} putID={valorLong}");
 		util.processar(builder.toString());
 	}
 
@@ -92,7 +92,7 @@ public class CommandUtilTest {
 	public void parseIntegerSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseInteger putID={valorLong} string={1000}");
+		builder.append("<cmdParseInteger string={1000} putID={valorInteger}");
 		util.processar(builder.toString());
 	}
 
@@ -100,7 +100,7 @@ public class CommandUtilTest {
 	public void parseShortSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseShort putID={valorLong} string={1000}");
+		builder.append("<cmdParseShort string={1000} putID={valorShort}");
 		util.processar(builder.toString());
 	}
 
@@ -108,7 +108,7 @@ public class CommandUtilTest {
 	public void parseByteSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseByte putID={valorLong} string={100}");
+		builder.append("<cmdParseByte string={100} putID={valorByte}");
 		util.processar(builder.toString());
 	}
 
@@ -116,7 +116,7 @@ public class CommandUtilTest {
 	public void parseLongFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseLong putID={valorLong} string={1000X}");
+		builder.append("<cmdParseLong string={1000X} putID={valorLong}");
 		util.processar(builder.toString());
 	}
 
@@ -124,7 +124,7 @@ public class CommandUtilTest {
 	public void parseShortFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseShort putID={valorLong} string={1000X}");
+		builder.append("<cmdParseShort string={1000X} putID={valorShort}");
 		util.processar(builder.toString());
 	}
 
@@ -132,7 +132,7 @@ public class CommandUtilTest {
 	public void parseByteFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseByte putID={valorLong} string={100X}");
+		builder.append("<cmdParseByte string={100X} putID={valorByte}");
 		util.processar(builder.toString());
 	}
 
@@ -140,7 +140,7 @@ public class CommandUtilTest {
 	public void parseIntegerFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseInteger putID={valorLong} string={1000X}");
+		builder.append("<cmdParseInteger string={1000X} putID={valorInteger}");
 		util.processar(builder.toString());
 	}
 
@@ -148,7 +148,7 @@ public class CommandUtilTest {
 	public void parseDoubleSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseDouble putID={valorDouble} string={10.00}");
+		builder.append("<cmdParseDouble string={10.00} putID={valorDouble}");
 		util.processar(builder.toString());
 	}
 
@@ -156,7 +156,7 @@ public class CommandUtilTest {
 	public void parseDoubleFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseDouble putID={valorDouble} string={10.00X}");
+		builder.append("<cmdParseDouble string={10.00X} putID={valorDouble}");
 		util.processar(builder.toString());
 	}
 
@@ -164,7 +164,7 @@ public class CommandUtilTest {
 	public void parseBigDecimalSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseBigDecimal putID={valorBD} string={10.00}");
+		builder.append("<cmdParseBigDecimal string={10.00} putID={valorBD}");
 		util.processar(builder.toString());
 	}
 
@@ -172,7 +172,7 @@ public class CommandUtilTest {
 	public void parseBigDecimalFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseBigDecimal putID={valorBD} string={10.00X}");
+		builder.append("<cmdParseBigDecimal string={10.00X} putID={valorBD}");
 		util.processar(builder.toString());
 	}
 
@@ -180,7 +180,7 @@ public class CommandUtilTest {
 	public void parseBigIntegerSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseBigInteger putID={valorBI} string={1000}");
+		builder.append("<cmdParseBigInteger string={1000} putID={valorBI}");
 		util.processar(builder.toString());
 	}
 
@@ -188,7 +188,7 @@ public class CommandUtilTest {
 	public void parseBigIntegerFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdParseBigInteger putID={valorBI} string={1000X}");
+		builder.append("<cmdParseBigInteger string={1000X} putID={valorBI}");
 		util.processar(builder.toString());
 	}
 
@@ -196,7 +196,7 @@ public class CommandUtilTest {
 	public void forNameSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classeString} string={java.lang.String}");
+		builder.append("<cmdForName string={java.lang.String} putID={classeString}");
 		util.processar(builder.toString());
 	}
 
@@ -204,7 +204,7 @@ public class CommandUtilTest {
 	public void forNameFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classeString} string={java.lang.StringX}");
+		builder.append("<cmdForName string={java.lang.StringX} putID={classeString}");
 		util.processar(builder.toString());
 	}
 
@@ -212,7 +212,15 @@ public class CommandUtilTest {
 	public void newInstanceSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classeString} string={java.lang.String}");
+		builder.append("<cmdForName string={java.lang.String} putID={classeString}");
+		builder.append("<cmdNewInstance getID={classeString} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void newInstanceFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
 		builder.append("<cmdNewInstance getID={classeString} putID={objeto}");
 		util.processar(builder.toString());
 	}
@@ -222,7 +230,7 @@ public class CommandUtilTest {
 		CommandUtil util = new CommandUtil();
 		util.put(new CommandUtil.Manager());
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
 		builder.append("<cmdFind getID={classePessoa} putID={objeto}");
 		util.processar(builder.toString());
 	}
@@ -233,6 +241,14 @@ public class CommandUtilTest {
 		util.put(new CommandUtil.Manager());
 		StringBuilder builder = new StringBuilder();
 		builder.append("<cmdFind2 string={reflexao.Pessoa} putID={objeto}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void findFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdFind ");
 		util.processar(builder.toString());
 	}
 
@@ -257,33 +273,7 @@ public class CommandUtilTest {
 		CommandUtil util = new CommandUtil();
 		util.put(new CommandUtil.Manager());
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdPersist getID={classePessoa} putID={objeto}");
-		util.processar(builder.toString());
-	}
-
-	@Test
-	public void removeSucesso() {
-		CommandUtil util = new CommandUtil();
-		util.put(new CommandUtil.Manager());
-		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdRemove getID={classePessoa} putID={objeto}");
-		util.processar(builder.toString());
-	}
-
-	@Test
-	public void mergeSucesso() {
-		CommandUtil util = new CommandUtil();
-		util.put(new CommandUtil.Manager());
-		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdMerge getID={classePessoa} putID={objeto}");
-		util.processar(builder.toString());
-	}
-
-	@Test
-	public void findFalha() {
-		CommandUtil util = new CommandUtil();
-		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdFind ");
+		builder.append("<cmdPersist objeto={objetoPessoa}");
 		util.processar(builder.toString());
 	}
 
@@ -296,10 +286,28 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void removeSucesso() {
+		CommandUtil util = new CommandUtil();
+		util.put(new CommandUtil.Manager());
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdRemove objeto={objetoPessoa}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void removeFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
 		builder.append("<cmdRemove ");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void mergeSucesso() {
+		CommandUtil util = new CommandUtil();
+		util.put(new CommandUtil.Manager());
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdMerge objeto={objetoPessoa}");
 		util.processar(builder.toString());
 	}
 
@@ -312,19 +320,11 @@ public class CommandUtilTest {
 	}
 
 	@Test
-	public void newInstanceFalha() {
-		CommandUtil util = new CommandUtil();
-		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdNewInstance getID={classeString} putID={objeto}");
-		util.processar(builder.toString());
-	}
-
-	@Test
 	public void enumSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classeEnumMes} string={reflexao.Mes}");
-		builder.append("<cmdEnum getID={classeEnumMes} putID={objetoEnum} string={FEVEREIRO}");
+		builder.append("<cmdForName string={reflexao.Mes} putID={classeEnumMes}");
+		builder.append("<cmdEnum getID={classeEnumMes} string={FEVEREIRO} putID={objetoEnum}");
 		util.processar(builder.toString());
 	}
 
@@ -332,7 +332,7 @@ public class CommandUtilTest {
 	public void enumSucessoSemNome() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classeEnumMes} string={reflexao.Mes}");
+		builder.append("<cmdForName string={reflexao.Mes} putID={classeEnumMes}");
 		builder.append("<cmdEnum getID={classeEnumMes} putID={objetoEnum}");
 		util.processar(builder.toString());
 	}
@@ -341,8 +341,8 @@ public class CommandUtilTest {
 	public void enumFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classeEnumMes} string={java.lang.String}");
-		builder.append("<cmdEnum getID={classeEnumMes} putID={objetoEnum} string={FEVEREIRO}");
+		builder.append("<cmdForName string={java.lang.String} putID={classeEnumMes}");
+		builder.append("<cmdEnum getID={classeEnumMes} string={FEVEREIRO} putID={objetoEnum}");
 		util.processar(builder.toString());
 	}
 
@@ -350,9 +350,9 @@ public class CommandUtilTest {
 	public void invokeAgendamento() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
 		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
-		builder.append("<cmdParseDate putID={dataAgend} formato={dd/MM/yyyy} string={25/02/1978}");
+		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={25/02/1978} putID={dataAgend}");
 		builder.append("<cmdInvoke objeto={objetoPessoa} metodo={setAgendamento} argumentos={dataAgend}");
 		util.processar(builder.toString());
 	}
@@ -361,9 +361,9 @@ public class CommandUtilTest {
 	public void invokeAgendamentoAndValor() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
 		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
-		builder.append("<cmdParseDate putID={dataAgend} formato={dd/MM/yyyy} string={04/01/2027}");
+		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={04/01/2027} putID={dataAgend}");
 		builder.append("<cmdParseDouble putID={valorDouble} string={10.12}");
 		builder.append(
 				"<cmdInvoke objeto={objetoPessoa} metodo={agendamentoValor} argumentos={dataAgend, valorDouble}");
@@ -374,9 +374,9 @@ public class CommandUtilTest {
 	public void invokeNullAgendamento() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
 		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
-		builder.append("<cmdParseDate putID={dataAgend} formato={dd/MM/yyyy} string={25/02/1978}");
+		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={25/02/1978} putID={dataAgend}");
 		builder.append("<cmdInvokeNull objeto={objetoPessoa} metodo={setAgendamento} argumentos={dataAgend}");
 		util.processar(builder.toString());
 	}
@@ -385,9 +385,9 @@ public class CommandUtilTest {
 	public void invokeAgendamentoFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
 		builder.append("<cmdNewInstance getID={classePessoa} putID={objetoPessoa}");
-		builder.append("<cmdParseDate putID={dataAgend} formato={dd/MM/yyyy} string={25/02/1978}");
+		builder.append("<cmdParseDate formato={dd/MM/yyyy} string={25/02/1978} putID={dataAgend}");
 		builder.append("<cmdInvoke objeto={objetoPessoa} metodo={setAgendamentoX} argumentos={dataAgend}");
 		util.processar(builder.toString());
 	}
@@ -396,8 +396,8 @@ public class CommandUtilTest {
 	public void constructorPessoa() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
-		builder.append("<cmdParseString putID={nomePessoa} string={Nome Teste}");
+		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
+		builder.append("<cmdParseString string={Nome Teste} putID={nomePessoa}");
 		builder.append("<cmdConstructor getID={classePessoa} argumentos={nomePessoa}");
 		util.processar(builder.toString());
 	}
@@ -406,7 +406,7 @@ public class CommandUtilTest {
 	public void constructorPessoaFalha() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classePessoa} string={reflexao.Pessoa}");
+		builder.append("<cmdForName string={reflexao.Pessoa} putID={classePessoa}");
 		builder.append("<cmdConstructor getID={classePessoa} argumentos={nomePessoa}");
 		util.processar(builder.toString());
 	}
@@ -415,16 +415,16 @@ public class CommandUtilTest {
 	public void vinculacaoTeste() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
-		builder.append("<cmdForName putID={classeEscola} string={command.Escola}");
-		builder.append("<cmdForName putID={classeEndereco} string={command.Endereco}");
+		builder.append("<cmdForName string={command.Escola} putID={classeEscola}");
+		builder.append("<cmdForName string={command.Endereco} putID={classeEndereco}");
 
 		builder.append("<cmdNewInstance getID={classeEscola} putID={objetoEscola}");
 		builder.append("<cmdNewInstance getID={classeEndereco} putID={objetoEndereco}");
 
 		builder.append("<cmdInvoke objeto={objetoEscola} metodo={setEndereco} argumentos={objetoEndereco}");
 
-		builder.append("<cmdParseString putID={nome} string={Nome da Escola}");
-		builder.append("<cmdParseString putID={logr} string={Logradouro teste}");
+		builder.append("<cmdParseString string={Nome da Escola} putID={nome}");
+		builder.append("<cmdParseString string={Logradouro teste} putID={logr}");
 		builder.append("<cmdInvoke objeto={objetoEndereco} metodo={setLogradouro} argumentos={logr}");
 		builder.append("<cmdInvoke objeto={objetoEscola} metodo={setNome} argumentos={nome}");
 
