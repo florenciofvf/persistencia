@@ -10,10 +10,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import br.com.persist.assistencia.CommandUtil.Manager;
 
 public class CommandUtil {
+	private static final Logger LOG = Logger.getGlobal();
 	private final Map<String, Object> mapa;
 	private final List<Command> comandos;
 
@@ -35,7 +38,7 @@ public class CommandUtil {
 		for (Command item : comandos) {
 			boolean processado = item.processar(mapa);
 			if (!processado) {
-				System.out.println("NAO_PROCESSADO=" + item.toString());
+				log("NAO_PROCESSADO=" + item.toString());
 				return;
 			}
 		}
@@ -47,20 +50,26 @@ public class CommandUtil {
 
 	public static class Manager {
 		Object find(Class<?> klass, Object chave) {
+			log("find: class=" + klass + ", chave=" + chave);
 			return null;
 		}
 
 		void persist(Object object) {
-			//
+			log("persist: object=" + object);
 		}
 
 		Object merge(Object object) {
+			log("merge: object=" + object);
 			return null;
 		}
 
 		void remove(Object object) {
-			//
+			log("remove: object=" + object);
 		}
+	}
+
+	static void log(String string) {
+		LOG.log(Level.FINEST, string);
 	}
 }
 
@@ -152,6 +161,7 @@ class MapaComando {
 }
 
 abstract class Command {
+	private static final Logger LOG = Logger.getGlobal();
 	String manager = "manager";
 	final String chave;
 	String string;
@@ -196,7 +206,7 @@ abstract class Command {
 	}
 
 	void log(String string) {
-		System.out.println(string);
+		LOG.log(Level.FINEST, string);
 	}
 
 	@Override
@@ -217,7 +227,7 @@ class LogCommand extends Command {
 
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		System.out.println(chave + ":" + string);
+		log(chave + ":" + string);
 		return true;
 	}
 }
@@ -237,7 +247,7 @@ class LogMapaCommand extends Command {
 	 */
 	@Override
 	boolean processar(Map<String, Object> mapa) {
-		System.out.println(chave + ":" + mapa);
+		log(chave + ":" + mapa);
 		return true;
 	}
 }
@@ -258,7 +268,7 @@ class LogObjetoCommand extends Command {
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		Object objeto = mapa.get(attObjeto());
-		System.out.println(chave + ":" + objeto);
+		log(chave + ":" + objeto);
 		return true;
 	}
 }
@@ -279,7 +289,7 @@ class LogAtributoCommand extends Command {
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		Object valor = mapa.get(attString());
-		System.out.println(chave + ":" + valor);
+		log(chave + ":" + valor);
 		return true;
 	}
 }
