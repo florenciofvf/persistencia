@@ -136,6 +136,7 @@ class MapaComando {
 		putCommand(new RemoveCommand());
 		putCommand(new MergeCommand());
 		putCommand(new Find2Command());
+		putCommand(new Find3Command());
 		putCommand(new FindCommand());
 		putCommand(new EnumCommand());
 		putCommand(new LogCommand());
@@ -685,6 +686,38 @@ class Find2Command extends Command {
 		}
 		try {
 			Object key = mapa.get(att("primaryKey"));
+			Manager m = (Manager) mapa.get(manager);
+			mapa.put(attPutID(), m.find(klass, key));
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class Find3Command extends Command {
+	public Find3Command() {
+		super("Find3");
+	}
+
+	@Override
+	Command clonar() {
+		return new Find3Command();
+	}
+
+	/**
+	 * @param string parseLong putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		Class<?> klass = null;
+		try {
+			klass = Class.forName(attString());
+		} catch (Exception ex) {
+			return false;
+		}
+		try {
+			Long key = Long.valueOf(att("parseLong"));
 			Manager m = (Manager) mapa.get(manager);
 			mapa.put(attPutID(), m.find(klass, key));
 			return true;
