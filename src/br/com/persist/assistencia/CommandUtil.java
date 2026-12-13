@@ -125,6 +125,7 @@ class MapaComando {
 		putCommand(new LogAtributoCommand());
 		putCommand(new InvokeCommand(true));
 		putCommand(new ParseShortCommand());
+		putCommand(new ParseFloatCommand());
 		putCommand(new ParseDateCommand());
 		putCommand(new ParseLongCommand());
 		putCommand(new LogObjetoCommand());
@@ -426,6 +427,31 @@ class ParseDoubleCommand extends Command {
 	boolean processar(Map<String, Object> mapa) {
 		try {
 			Double valor = Double.valueOf(attString());
+			mapa.put(attPutID(), valor);
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class ParseFloatCommand extends Command {
+	public ParseFloatCommand() {
+		super("ParseFloat");
+	}
+
+	@Override
+	Command clonar() {
+		return new ParseFloatCommand();
+	}
+
+	/**
+	 * @param string putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		try {
+			Float valor = Float.valueOf(attString());
 			mapa.put(attPutID(), valor);
 			return true;
 		} catch (Exception ex) {

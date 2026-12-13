@@ -164,6 +164,22 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void parseFloatSucesso() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseFloat string={10.00} putID={valorFloat}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void parseFloatFalha() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseFloat string={10.00X} putID={valorFloat}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void parseBigDecimalSucesso() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
