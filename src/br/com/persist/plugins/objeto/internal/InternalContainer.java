@@ -1319,11 +1319,11 @@ public class InternalContainer extends Panel
 						Util.mensagemConexaoNula(InternalContainer.this);
 						return;
 					}
-					String conteudo = instrucao.getValor();
+					String conteudoInstrucao = instrucao.getValor();
 					if (instrucao.isSelect()) {
-						selectFormDialog(abrirEmForm, conexao, conteudo, instrucao.getNome());
+						selectFormDialog(abrirEmForm, conexao, conteudoInstrucao, instrucao.getNome());
 					} else {
-						updateFormDialog(abrirEmForm, conexao, conteudo, instrucao.getNome());
+						updateFormDialog(abrirEmForm, conexao, conteudoInstrucao, instrucao.getNome());
 					}
 				}
 			}
