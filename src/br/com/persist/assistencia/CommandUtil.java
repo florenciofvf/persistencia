@@ -117,6 +117,7 @@ class MapaComando {
 		putCommand(new ParseCharacterCommand());
 		putCommand(new ParseBooleanCommand());
 		putCommand(new ParseIntegerCommand());
+		putCommand(new Constructor2Command());
 		putCommand(new ConstructorCommand());
 		putCommand(new NewInstanceCommand());
 		putCommand(new ParseDoubleCommand());
@@ -930,6 +931,42 @@ class ConstructorCommand extends ArgsCommand {
 		try {
 			Class<?> klass = (Class<?>) mapa.get(attGetID());
 
+			String[] args = att(argumentos).split(",");
+			List<Object> argumentos = getArgumentos(mapa, args);
+
+			Constructor<?> constructor = klass.getConstructor(tipoParametros(argumentos));
+			Object valor = constructor.newInstance(valorParametros(argumentos, false));
+			mapa.put(attPutID(), valor);
+
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
+}
+
+class Constructor2Command extends ArgsCommand {
+	public Constructor2Command() {
+		super("Constructor2");
+	}
+
+	@Override
+	Command clonar() {
+		return new Constructor2Command();
+	}
+
+	/**
+	 * @param string argumentos putID
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		Class<?> klass = null;
+		try {
+			klass = Class.forName(attString());
+		} catch (Exception ex) {
+			return false;
+		}
+		try {
 			String[] args = att(argumentos).split(",");
 			List<Object> argumentos = getArgumentos(mapa, args);
 

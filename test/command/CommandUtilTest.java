@@ -456,6 +456,32 @@ public class CommandUtilTest {
 	}
 
 	@Test
+	public void constructor2Pessoa() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseString string={Nome Teste} putID={nomePessoa}");
+		builder.append("<cmdConstructor2 string={reflexao.Pessoa} argumentos={nomePessoa}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void constructor2PessoaFalha1() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdConstructor2 string={reflexao.PessoaX} argumentos={nomePessoa}");
+		util.processar(builder.toString());
+	}
+
+	@Test
+	public void constructor2PessoaFalha2() {
+		CommandUtil util = new CommandUtil();
+		StringBuilder builder = new StringBuilder();
+		builder.append("<cmdParseLong string={10} putID={nomePessoa}");
+		builder.append("<cmdConstructor2 string={reflexao.Pessoa} argumentos={nomePessoa}");
+		util.processar(builder.toString());
+	}
+
+	@Test
 	public void vinculacaoTeste() {
 		CommandUtil util = new CommandUtil();
 		StringBuilder builder = new StringBuilder();
