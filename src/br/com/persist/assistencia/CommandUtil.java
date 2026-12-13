@@ -840,7 +840,44 @@ class EnumCommand extends Command {
 	}
 }
 
-class InvokeCommand extends Command {
+abstract class ArgsCommand extends Command {
+	String argumentos = "argumentos";
+
+	ArgsCommand(String chave) {
+		super(chave);
+	}
+
+	List<Object> getArgumentos(Map<String, Object> mapa, String[] args) {
+		List<Object> resposta = new ArrayList<>();
+		for (String item : args) {
+			item = item.trim();
+			Object arg = mapa.get(item);
+			resposta.add(arg);
+		}
+		return resposta;
+	}
+
+	Class<?>[] tipoParametros(List<Object> argumentos) {
+		Class<?>[] resposta = new Class<?>[argumentos.size()];
+		for (int i = 0; i < argumentos.size(); i++) {
+			resposta[i] = argumentos.get(i).getClass();
+		}
+		return resposta;
+	}
+
+	Object[] valorParametros(List<Object> argumentos, boolean setNull) {
+		Object[] resposta = new Object[argumentos.size()];
+		if (setNull) {
+			return resposta;
+		}
+		for (int i = 0; i < argumentos.size(); i++) {
+			resposta[i] = argumentos.get(i);
+		}
+		return resposta;
+	}
+}
+
+class InvokeCommand extends ArgsCommand {
 	final boolean setNull;
 
 	public InvokeCommand(boolean setNull) {
@@ -862,49 +899,20 @@ class InvokeCommand extends Command {
 			Object objeto = mapa.get(attObjeto());
 			String metodo = att("metodo");
 
-			String[] args = att("argumentos").split(",");
+			String[] args = att(argumentos).split(",");
 			List<Object> argumentos = getArgumentos(mapa, args);
 
 			Method method = objeto.getClass().getMethod(metodo, tipoParametros(argumentos));
-			method.invoke(objeto, valorParametros(argumentos));
+			method.invoke(objeto, valorParametros(argumentos, setNull));
 
 			return true;
 		} catch (Exception ex) {
 			return false;
 		}
 	}
-
-	List<Object> getArgumentos(Map<String, Object> mapa, String[] args) {
-		List<Object> resposta = new ArrayList<>();
-		for (String item : args) {
-			item = item.trim();
-			Object arg = mapa.get(item);
-			resposta.add(arg);
-		}
-		return resposta;
-	}
-
-	private Class<?>[] tipoParametros(List<Object> argumentos) {
-		Class<?>[] resposta = new Class<?>[argumentos.size()];
-		for (int i = 0; i < argumentos.size(); i++) {
-			resposta[i] = argumentos.get(i).getClass();
-		}
-		return resposta;
-	}
-
-	private Object[] valorParametros(List<Object> argumentos) {
-		Object[] resposta = new Object[argumentos.size()];
-		if (setNull) {
-			return resposta;
-		}
-		for (int i = 0; i < argumentos.size(); i++) {
-			resposta[i] = argumentos.get(i);
-		}
-		return resposta;
-	}
 }
 
-class ConstructorCommand extends Command {
+class ConstructorCommand extends ArgsCommand {
 	public ConstructorCommand() {
 		super("Constructor");
 	}
@@ -922,42 +930,16 @@ class ConstructorCommand extends Command {
 		try {
 			Class<?> klass = (Class<?>) mapa.get(attGetID());
 
-			String[] args = att("argumentos").split(",");
+			String[] args = att(argumentos).split(",");
 			List<Object> argumentos = getArgumentos(mapa, args);
 
 			Constructor<?> constructor = klass.getConstructor(tipoParametros(argumentos));
-			Object valor = constructor.newInstance(valorParametros(argumentos));
+			Object valor = constructor.newInstance(valorParametros(argumentos, false));
 			mapa.put(attPutID(), valor);
 
 			return true;
 		} catch (Exception ex) {
 			return false;
 		}
-	}
-
-	List<Object> getArgumentos(Map<String, Object> mapa, String[] args) {
-		List<Object> resposta = new ArrayList<>();
-		for (String item : args) {
-			item = item.trim();
-			Object arg = mapa.get(item);
-			resposta.add(arg);
-		}
-		return resposta;
-	}
-
-	private Class<?>[] tipoParametros(List<Object> argumentos) {
-		Class<?>[] resposta = new Class<?>[argumentos.size()];
-		for (int i = 0; i < argumentos.size(); i++) {
-			resposta[i] = argumentos.get(i).getClass();
-		}
-		return resposta;
-	}
-
-	private Object[] valorParametros(List<Object> argumentos) {
-		Object[] resposta = new Object[argumentos.size()];
-		for (int i = 0; i < argumentos.size(); i++) {
-			resposta[i] = argumentos.get(i);
-		}
-		return resposta;
 	}
 }
