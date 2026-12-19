@@ -499,7 +499,7 @@ public class CommandUtilTest {
 		builder.append("<cmdInvoke objeto={objetoEscola} metodo={setNome} argumentos={nome}");
 
 		builder.append("<cmdLogObjeto objeto={objetoEscola}");
-		builder.append("<cmdLogAtributo string={classeEscola}");
+		builder.append("<cmdLogString string={classeEscola}");
 		builder.append("<cmdLogMapa ");
 
 		util.processar(builder.toString());

@@ -123,13 +123,13 @@ class MapaComando {
 		putCommand(new ParseDoubleCommand());
 		putCommand(new InvokeCommand(false));
 		putCommand(new ParseStringCommand());
-		putCommand(new LogAtributoCommand());
 		putCommand(new InvokeCommand(true));
 		putCommand(new ParseShortCommand());
 		putCommand(new ParseFloatCommand());
 		putCommand(new ParseDateCommand());
 		putCommand(new ParseLongCommand());
 		putCommand(new LogObjetoCommand());
+		putCommand(new LogStringCommand());
 		putCommand(new ParseByteCommand());
 		putCommand(new ForNameCommand());
 		putCommand(new LogMapaCommand());
@@ -276,14 +276,14 @@ class LogObjetoCommand extends Command {
 	}
 }
 
-class LogAtributoCommand extends Command {
-	public LogAtributoCommand() {
-		super("LogAtributo");
+class LogStringCommand extends Command {
+	public LogStringCommand() {
+		super("LogString");
 	}
 
 	@Override
 	Command clonar() {
-		return new LogAtributoCommand();
+		return new LogStringCommand();
 	}
 
 	/**
