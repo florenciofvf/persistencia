@@ -500,6 +500,7 @@ public class CommandUtilTest {
 
 		builder.append("<cmdLogObjeto objeto={objetoEscola}");
 		builder.append("<cmdLogString string={classeEscola}");
+		builder.append("<cmdLogKey key={objetoEndereco}");
 		builder.append("<cmdLogMapa ");
 
 		util.processar(builder.toString());

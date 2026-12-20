@@ -69,7 +69,7 @@ public class CommandUtil {
 	}
 
 	static void log(String string) {
-		LOG.log(Level.FINEST, string);
+		LOG.log(Level.INFO, string);
 	}
 }
 
@@ -134,6 +134,7 @@ class MapaComando {
 		putCommand(new ForNameCommand());
 		putCommand(new LogMapaCommand());
 		putCommand(new PersistCommand());
+		putCommand(new LogKeyCommand());
 		putCommand(new RemoveCommand());
 		putCommand(new MergeCommand());
 		putCommand(new Find2Command());
@@ -209,7 +210,7 @@ abstract class Command {
 	}
 
 	void log(String string) {
-		LOG.log(Level.FINEST, string);
+		LOG.log(Level.INFO, string);
 	}
 
 	@Override
@@ -292,6 +293,27 @@ class LogStringCommand extends Command {
 	@Override
 	boolean processar(Map<String, Object> mapa) {
 		Object valor = mapa.get(attString());
+		log(chave + ":" + valor);
+		return true;
+	}
+}
+
+class LogKeyCommand extends Command {
+	public LogKeyCommand() {
+		super("LogKey");
+	}
+
+	@Override
+	Command clonar() {
+		return new LogKeyCommand();
+	}
+
+	/**
+	 * @param key
+	 */
+	@Override
+	boolean processar(Map<String, Object> mapa) {
+		Object valor = mapa.get(att("key"));
 		log(chave + ":" + valor);
 		return true;
 	}
