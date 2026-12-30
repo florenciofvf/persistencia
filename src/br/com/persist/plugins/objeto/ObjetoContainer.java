@@ -234,11 +234,12 @@ public class ObjetoContainer extends AbstratoContainer implements PluginBasico {
 			add(btnArrasto);
 			add(btnSelecao);
 			add(true, buttonStatus);
-			add(true, chkAjusteAutoEmpilhaForm);
+			addSeparator();
+			add(chkAjusteAutoEmpilhaForm);
 			add(chkAjusteAutoLarguraForm);
 			add(chkAbortarArrastoIntForm);
-			add(chkAbortarArrastoObjetos);
 			add(chkAbortarResizeIntForm);
+			add(chkAbortarArrastoObjetos);
 			add(true, comboConexao);
 			add(true, buttonInfo);
 			add(labelStatus);
